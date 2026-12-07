@@ -1,0 +1,153 @@
+/* VeridianGrid OS — Design Tokens & Color Scheme System */
+:root {
+  color-scheme: light dark;
+
+  /* Raw brand & semantic palette tokens */
+  --vg-emerald-light: #047857;
+  --vg-emerald-dark: #34d399;
+  --vg-emerald-hover-light: #065f46;
+  --vg-emerald-hover-dark: #6ee7b7;
+
+  --vg-cyan-light: #0369a1;
+  --vg-cyan-dark: #38bdf8;
+
+  --vg-amber-light: #b45309;
+  --vg-amber-dark: #fbbf24;
+
+  --vg-rose-light: #be123c;
+  --vg-rose-dark: #fb7185;
+
+  --vg-bg-canvas-light: #f4f7f6;
+  --vg-bg-canvas-dark: #090e13;
+
+  --vg-bg-surface-light: #ffffff;
+  --vg-bg-surface-dark: #111922;
+
+  --vg-bg-elevated-light: #eef3f1;
+  --vg-bg-elevated-dark: #182330;
+
+  --vg-bg-subtle-light: #e2eae7;
+  --vg-bg-subtle-dark: #202e3e;
+
+  --vg-text-primary-light: #0f172a;
+  --vg-text-primary-dark: #f1f5f9;
+
+  --vg-text-secondary-light: #334155;
+  --vg-text-secondary-dark: #cbd5e1;
+
+  --vg-text-muted-light: #475569;
+  --vg-text-muted-dark: #94a3b8;
+
+  --vg-border-light: #cbd5e1;
+  --vg-border-dark: #283848;
+
+  --vg-border-strong-light: #94a3b8;
+  --vg-border-strong-dark: #3d5268;
+
+  --vg-on-brand-light: #ffffff;
+  --vg-on-brand-dark: #042f2e;
+
+  --vg-scrollbar-track-light: #e2e8f0;
+  --vg-scrollbar-track-dark: #0f172a;
+  --vg-scrollbar-thumb-light: #64748b;
+  --vg-scrollbar-thumb-dark: #64748b;
+
+  /* Resolved semantic tokens with prefers-color-scheme fallback */
+  --vg-brand: var(--vg-emerald-light);
+  --vg-brand-hover: var(--vg-emerald-hover-light);
+  --vg-on-brand: var(--vg-on-brand-light);
+  --vg-accent: var(--vg-cyan-light);
+  --vg-warn: var(--vg-amber-light);
+  --vg-danger: var(--vg-rose-light);
+  --vg-bg-canvas: var(--vg-bg-canvas-light);
+  --vg-bg-surface: var(--vg-bg-surface-light);
+  --vg-bg-elevated: var(--vg-bg-elevated-light);
+  --vg-bg-subtle: var(--vg-bg-subtle-light);
+  --vg-text: var(--vg-text-primary-light);
+  --vg-text-secondary: var(--vg-text-secondary-light);
+  --vg-text-muted: var(--vg-text-muted-light);
+  --vg-border: var(--vg-border-light);
+  --vg-border-strong: var(--vg-border-strong-light);
+  --vg-scrollbar-track: var(--vg-scrollbar-track-light);
+  --vg-scrollbar-thumb: var(--vg-scrollbar-thumb-light);
+
+  /* Typography & Fluid Layout Scale */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.84rem, 0.81rem + 0.18vw, 0.925rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+  --text-lg: clamp(1.1rem, 1.02rem + 0.38vw, 1.28rem);
+  --text-xl: clamp(1.3rem, 1.15rem + 0.75vw, 1.7rem);
+  --text-2xl: clamp(1.65rem, 1.35rem + 1.4vw, 2.45rem);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.9rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.14);
+  --shadow-lg: 0 20px 44px rgb(0 0 0 / 0.24);
+
+  --header-height: 4.25rem;
+  --max-width: 90rem;
+
+  accent-color: var(--vg-brand);
+  scrollbar-color: var(--vg-scrollbar-thumb) var(--vg-scrollbar-track);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --vg-brand: var(--vg-emerald-dark);
+    --vg-brand-hover: var(--vg-emerald-hover-dark);
+    --vg-on-brand: var(--vg-on-brand-dark);
+    --vg-accent: var(--vg-cyan-dark);
+    --vg-warn: var(--vg-amber-dark);
+    --vg-danger: var(--vg-rose-dark);
+    --vg-bg-canvas: var(--vg-bg-canvas-dark);
+    --vg-bg-surface: var(--vg-bg-surface-dark);
+    --vg-bg-elevated: var(--vg-bg-elevated-dark);
+    --vg-bg-subtle: var(--vg-bg-subtle-dark);
+    --vg-text: var(--vg-text-primary-dark);
+    --vg-text-secondary: var(--vg-text-secondary-dark);
+    --vg-text-muted: var(--vg-text-muted-dark);
+    --vg-border: var(--vg-border-dark);
+    --vg-border-strong: var(--vg-border-strong-dark);
+    --vg-scrollbar-track: var(--vg-scrollbar-track-dark);
+    --vg-scrollbar-thumb: var(--vg-scrollbar-thumb-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --vg-brand: light-dark(var(--vg-emerald-light), var(--vg-emerald-dark));
+    --vg-brand-hover: light-dark(var(--vg-emerald-hover-light), var(--vg-emerald-hover-dark));
+    --vg-on-brand: light-dark(var(--vg-on-brand-light), var(--vg-on-brand-dark));
+    --vg-accent: light-dark(var(--vg-cyan-light), var(--vg-cyan-dark));
+    --vg-warn: light-dark(var(--vg-amber-light), var(--vg-amber-dark));
+    --vg-danger: light-dark(var(--vg-rose-light), var(--vg-rose-dark));
+    --vg-bg-canvas: light-dark(var(--vg-bg-canvas-light), var(--vg-bg-canvas-dark));
+    --vg-bg-surface: light-dark(var(--vg-bg-surface-light), var(--vg-bg-surface-dark));
+    --vg-bg-elevated: light-dark(var(--vg-bg-elevated-light), var(--vg-bg-elevated-dark));
+    --vg-bg-subtle: light-dark(var(--vg-bg-subtle-light), var(--vg-bg-subtle-dark));
+    --vg-text: light-dark(var(--vg-text-primary-light), var(--vg-text-primary-dark));
+    --vg-text-secondary: light-dark(var(--vg-text-secondary-light), var(--vg-text-secondary-dark));
+    --vg-text-muted: light-dark(var(--vg-text-muted-light), var(--vg-text-muted-dark));
+    --vg-border: light-dark(var(--vg-border-light), var(--vg-border-dark));
+    --vg-border-strong: light-dark(var(--vg-border-strong-light), var(--vg-border-strong-dark));
+    --vg-scrollbar-track: light-dark(var(--vg-scrollbar-track-light), var(--vg-scrollbar-track-dark));
+    --vg-scrollbar-thumb: light-dark(var(--vg-scrollbar-thumb-light), var(--vg-scrollbar-thumb-dark));
+  }
+}
+
+/* Reflect meta[name="color-scheme"] override back into CSS color-scheme */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}

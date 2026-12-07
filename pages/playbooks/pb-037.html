@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PB-037 Runbook 037: PQC Key Rotation Procedure — VeridianGrid OS</title>
+  <meta name="description" content="Resilience Playbook engineering page for Runbook 037: PQC Key Rotation Procedure">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+  <script>window.VG_BASE = "../../";</script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/navbar.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/css/tables.css">
+  <link rel="stylesheet" href="../../assets/css/dialogs.css">
+  <link rel="stylesheet" href="../../assets/css/tabs.css">
+  <link rel="stylesheet" href="../../assets/css/simulators.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="site-logo-mark" aria-hidden="true">VG</span>
+        <span>VeridianGrid OS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../index.html">Overview</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-grid-sub" popovertarget="nav-grid-sub">
+              <span>Grid &amp; Energy</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-grid-sub" class="dropdown-list">
+              <li><a href="../../grid-command.html">Microgrid Command (120)</a></li>
+              <li><a href="../../digital-twin.html">Substation Digital Twin</a></li>
+              <li><a href="../../battery-storage.html">Solid-State BESS</a></li>
+              <li><a href="../../hydrogen-ops.html">Green Hydrogen Ops</a></li>
+              <li><a href="../../ev-v2g-fleet.html">EV V2G Fleet</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ai-sub" popovertarget="nav-ai-sub">
+              <span>AI &amp; Security</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ai-sub" class="dropdown-list">
+              <li><a href="../../carbon-scheduler.html">Carbon AI Scheduler</a></li>
+              <li><a href="../../edge-ai-clusters.html">Edge AI Clusters (80)</a></li>
+              <li><a href="../../quantum-security.html">Post-Quantum Security</a></li>
+              <li><a href="../../api-playground.html">Protocols &amp; API (100)</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ops-sub" popovertarget="nav-ops-sub">
+              <span>Operations</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ops-sub" class="dropdown-list">
+              <li><a href="../../climate-compliance.html">24/7 CFE &amp; CSRD</a></li>
+              <li><a href="../../hardware-catalog.html">Hardware Specs (80)</a></li>
+              <li><a href="../../playbooks.html" aria-current="page">Resilience Playbooks (60)</a></li>
+              <li><a href="../../settings.html">Platform Preferences</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm" type="button" data-open-search aria-label="Search all 454 routes and modules">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="btn btn-sm theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="icon-dark" aria-hidden="true">&#9790;</span>
+          <span class="label-dark">Dark</span>
+          <span class="icon-light" aria-hidden="true">&#9788;</span>
+          <span class="label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="container page-shell">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../playbooks.html">Resilience Playbooks</a></li>
+        <li aria-current="page">PB-037</li>
+      </ol>
+    </nav>
+
+    <section class="hero-banner">
+      <div class="hero-eyebrow">Resilience Playbook Specification &bull; PB-037</div>
+      <h1>Runbook 037: PQC Key Rotation Procedure</h1>
+      <p>Real-time autonomous telemetry, carbon-intensity dispatch curve, post-quantum verification envelope, and 24-hour operational ledger for <strong>PB-037</strong>.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-node-action="Run Telemetry Self-Test (PB-037)" data-node-target="log-pb-037">Run Telemetry Self-Test</button>
+        <button class="btn" type="button" data-node-action="Rotate ML-KEM Session Key (PB-037)" data-node-target="log-pb-037">Rotate PQC Session Key</button>
+        <button class="btn" type="button" data-inspect-title="Runbook 037: PQC Key Rotation Procedure" data-inspect-meta="Resilience Playbook &bull; PB-037" data-inspect-body="{
+  &quot;id&quot;: &quot;PB-037&quot;,
+  &quot;slug&quot;: &quot;pb-037.html&quot;,
+  &quot;url&quot;: &quot;pages/playbooks/pb-037.html&quot;,
+  &quot;name&quot;: &quot;Runbook 037: PQC Key Rotation Procedure&quot;,
+  &quot;category&quot;: &quot;PQC Key Rotation&quot;,
+  &quot;slaSec&quot;: 90,
+  &quot;severity&quot;: &quot;SEV-3&quot;,
+  &quot;owner&quot;: &quot;Autonomous Grid SRE Squad 2&quot;
+}">Inspect JSON Envelope</button>
+        <button class="btn" type="button" data-copy-text="PB-037" data-copy-label="Node Identifier">Copy ID</button>
+      </div>
+      <p id="log-pb-037" class="badge badge-info" role="status" aria-live="polite">Ready — telemetry heartbeat nominal for PB-037</p>
+    </section>
+
+    <section class="grid-kpi" aria-label="Primary Telemetry Metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Module Identifier</span>
+        <span class="kpi-value">PB-037</span>
+        <span class="kpi-delta">Verified Active Route</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Domain Class</span>
+        <span class="kpi-value">Resilience Playbook</span>
+        <span class="kpi-delta">Autonomous Control Plane</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">24h Peak Envelope</span>
+        <span class="kpi-value">70 MW</span>
+        <span class="kpi-delta">99.98% Availability SLA</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">PQC Security State</span>
+        <span class="kpi-value">ML-DSA-87</span>
+        <span class="kpi-delta">Zero-Trust Attested</span>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="vg-tabs">
+        <div class="vg-tablist" focusgroup="tablist nomemory" aria-label="PB-037 views">
+          <button type="button" id="tab-curve-PB-037" aria-selected="true" focusgroupstart>24h Telemetry &amp; Chart</button>
+          <button type="button" id="tab-ledger-PB-037">Hourly Dispatch Table</button>
+          <button type="button" id="tab-specs-PB-037">Configuration Parameters</button>
+          <button type="button" id="tab-check-PB-037">Verification Checklist</button>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-curve-PB-037" tabindex="0">
+          <div class="vg-tabpanel-inner">
+            <h2>24-Hour Telemetry Profile — PB-037</h2>
+            <p>Interactive SVG telemetry series computed across 24 hourly intervals with peak/min bounds and hover data tooltips.</p>
+            <div class="chart-frame" data-chart-series="60.7,53.2,43.7,33.8,25.0,18.8,16.1,17.3,22.2,30.1,39.8,49.6,58.0,63.8,66.0,64.2,58.8,50.5,40.8,31.1,22.9,17.6,16.0,18.4" data-chart-color="var(--vg-brand)" data-chart-label="24-hour telemetry profile for PB-037"></div>
+          </div>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-ledger-PB-037" hidden="until-found">
+          <div class="vg-tabpanel-inner">
+            <div class="table-toolbar">
+              <div class="field">
+                <label for="filter-tbl-pb-037">Filter 24h ledger rows</label>
+                <input id="filter-tbl-pb-037" type="search" data-table-filter="tbl-pb-037" placeholder="Filter e.g. Surplus, BESS, 14:00...">
+              </div>
+              <button class="btn btn-sm" type="button" data-export-csv="tbl-pb-037">Export CSV</button>
+            </div>
+            <p class="sr-only" role="status" data-table-status></p>
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-pb-037">
+              <table id="tbl-pb-037" class="data-table responsive-stack">
+                <caption id="cap-pb-037">24-Hour Telemetry &amp; Dispatch Ledger for Runbook 037: PQC Key Rotation Procedure</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-type="text"><button type="button" commandfor="tbl-pb-037" command="--sort" aria-description="Sortable"><span>Timestamp</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tbl-pb-037" command="--sort" aria-description="Sortable"><span>Clean Gen</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tbl-pb-037" command="--sort" aria-description="Sortable"><span>Flex Wind</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tbl-pb-037" command="--sort" aria-description="Sortable"><span>Cluster Load</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tbl-pb-037" command="--sort" aria-description="Sortable"><span>Storage SoC</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tbl-pb-037" command="--sort" aria-description="Sortable"><span>Carbon Intensity</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th scope="col" data-type="number"><button type="button" commandfor="tbl-pb-037" command="--sort" aria-description="Sortable"><span>Bus Freq</span><span class="sort-indicator" aria-hidden="true"></span></button></th>
+                    <th scope="col">Dispatch State</th>
+                  </tr>
+                </thead>
+                <tbody>
+            <tr>
+              <th scope="row">00:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="29.7">29.7 MW</td>
+              <td data-label="Cluster Load" data-value="23.2">23.2 MW</td>
+              <td data-label="Storage SoC" data-value="64.9">64.9%</td>
+              <td data-label="Carbon Intensity" data-value="131.2">131.2 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.013">50.013 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">01:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="32.4">32.4 MW</td>
+              <td data-label="Cluster Load" data-value="21.4">21.4 MW</td>
+              <td data-label="Storage SoC" data-value="67.0">67.0%</td>
+              <td data-label="Carbon Intensity" data-value="129.3">129.3 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.022">50.022 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">02:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="35.1">35.1 MW</td>
+              <td data-label="Cluster Load" data-value="21.0">21.0 MW</td>
+              <td data-label="Storage SoC" data-value="68.3">68.3%</td>
+              <td data-label="Carbon Intensity" data-value="127.4">127.4 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.028">50.028 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">03:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="37.8">37.8 MW</td>
+              <td data-label="Cluster Load" data-value="22.1">22.1 MW</td>
+              <td data-label="Storage SoC" data-value="69.1">69.1%</td>
+              <td data-label="Carbon Intensity" data-value="125.5">125.5 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.031">50.031 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">04:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="18.9">18.9 MW</td>
+              <td data-label="Cluster Load" data-value="24.5">24.5 MW</td>
+              <td data-label="Storage SoC" data-value="59.5">59.5%</td>
+              <td data-label="Carbon Intensity" data-value="138.8">138.8 g/kWh</td>
+              <td data-label="Bus Freq" data-value="49.989">49.989 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-info">BESS Assist</span></td>
+            </tr>
+            <tr>
+              <th scope="row">05:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="21.6">21.6 MW</td>
+              <td data-label="Cluster Load" data-value="28.0">28.0 MW</td>
+              <td data-label="Storage SoC" data-value="59.1">59.1%</td>
+              <td data-label="Carbon Intensity" data-value="136.9">136.9 g/kWh</td>
+              <td data-label="Bus Freq" data-value="49.987">49.987 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-info">BESS Assist</span></td>
+            </tr>
+            <tr>
+              <th scope="row">06:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="24.3">24.3 MW</td>
+              <td data-label="Cluster Load" data-value="32.3">32.3 MW</td>
+              <td data-label="Storage SoC" data-value="58.4">58.4%</td>
+              <td data-label="Carbon Intensity" data-value="135.0">135.0 g/kWh</td>
+              <td data-label="Bus Freq" data-value="49.984">49.984 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-info">BESS Assist</span></td>
+            </tr>
+            <tr>
+              <th scope="row">07:00 UTC</th>
+              <td data-label="Clean Gen" data-value="18.6">18.6 MW</td>
+              <td data-label="Flex Wind" data-value="27.0">27.0 MW</td>
+              <td data-label="Cluster Load" data-value="37.0">37.0 MW</td>
+              <td data-label="Storage SoC" data-value="65.9">65.9%</td>
+              <td data-label="Carbon Intensity" data-value="107.1">107.1 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.017">50.017 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">08:00 UTC</th>
+              <td data-label="Clean Gen" data-value="36.0">36.0 MW</td>
+              <td data-label="Flex Wind" data-value="29.7">29.7 MW</td>
+              <td data-label="Cluster Load" data-value="41.7">41.7 MW</td>
+              <td data-label="Storage SoC" data-value="72.8">72.8%</td>
+              <td data-label="Carbon Intensity" data-value="80.8">80.8 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.048">50.048 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">09:00 UTC</th>
+              <td data-label="Clean Gen" data-value="50.9">50.9 MW</td>
+              <td data-label="Flex Wind" data-value="32.4">32.4 MW</td>
+              <td data-label="Cluster Load" data-value="46.0">46.0 MW</td>
+              <td data-label="Storage SoC" data-value="78.8">78.8%</td>
+              <td data-label="Carbon Intensity" data-value="58.1">58.1 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.075">50.075 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">10:00 UTC</th>
+              <td data-label="Clean Gen" data-value="62.4">62.4 MW</td>
+              <td data-label="Flex Wind" data-value="35.1">35.1 MW</td>
+              <td data-label="Cluster Load" data-value="49.5">49.5 MW</td>
+              <td data-label="Storage SoC" data-value="83.6">83.6%</td>
+              <td data-label="Carbon Intensity" data-value="40.1">40.1 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.096">50.096 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">11:00 UTC</th>
+              <td data-label="Clean Gen" data-value="69.5">69.5 MW</td>
+              <td data-label="Flex Wind" data-value="37.8">37.8 MW</td>
+              <td data-label="Cluster Load" data-value="51.9">51.9 MW</td>
+              <td data-label="Storage SoC" data-value="86.9">86.9%</td>
+              <td data-label="Carbon Intensity" data-value="28.2">28.2 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.111">50.111 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">12:00 UTC</th>
+              <td data-label="Clean Gen" data-value="72.0">72.0 MW</td>
+              <td data-label="Flex Wind" data-value="18.9">18.9 MW</td>
+              <td data-label="Cluster Load" data-value="53.0">53.0 MW</td>
+              <td data-label="Storage SoC" data-value="79.1">79.1%</td>
+              <td data-label="Carbon Intensity" data-value="38.0">38.0 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.076">50.076 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">13:00 UTC</th>
+              <td data-label="Clean Gen" data-value="69.5">69.5 MW</td>
+              <td data-label="Flex Wind" data-value="21.6">21.6 MW</td>
+              <td data-label="Cluster Load" data-value="52.6">52.6 MW</td>
+              <td data-label="Storage SoC" data-value="79.3">79.3%</td>
+              <td data-label="Carbon Intensity" data-value="39.6">39.6 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.077">50.077 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">14:00 UTC</th>
+              <td data-label="Clean Gen" data-value="62.4">62.4 MW</td>
+              <td data-label="Flex Wind" data-value="24.3">24.3 MW</td>
+              <td data-label="Cluster Load" data-value="50.8">50.8 MW</td>
+              <td data-label="Storage SoC" data-value="78.2">78.2%</td>
+              <td data-label="Carbon Intensity" data-value="47.6">47.6 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.072">50.072 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">15:00 UTC</th>
+              <td data-label="Clean Gen" data-value="50.9">50.9 MW</td>
+              <td data-label="Flex Wind" data-value="27.0">27.0 MW</td>
+              <td data-label="Cluster Load" data-value="47.8">47.8 MW</td>
+              <td data-label="Storage SoC" data-value="75.5">75.5%</td>
+              <td data-label="Carbon Intensity" data-value="61.8">61.8 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.06">50.06 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">16:00 UTC</th>
+              <td data-label="Clean Gen" data-value="36.0">36.0 MW</td>
+              <td data-label="Flex Wind" data-value="29.7">29.7 MW</td>
+              <td data-label="Cluster Load" data-value="43.8">43.8 MW</td>
+              <td data-label="Storage SoC" data-value="71.9">71.9%</td>
+              <td data-label="Carbon Intensity" data-value="80.8">80.8 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.044">50.044 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">17:00 UTC</th>
+              <td data-label="Clean Gen" data-value="18.6">18.6 MW</td>
+              <td data-label="Flex Wind" data-value="32.4">32.4 MW</td>
+              <td data-label="Cluster Load" data-value="39.3">39.3 MW</td>
+              <td data-label="Storage SoC" data-value="67.3">67.3%</td>
+              <td data-label="Carbon Intensity" data-value="103.3">103.3 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.023">50.023 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">18:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="35.1">35.1 MW</td>
+              <td data-label="Cluster Load" data-value="34.5">34.5 MW</td>
+              <td data-label="Storage SoC" data-value="62.3">62.3%</td>
+              <td data-label="Carbon Intensity" data-value="127.4">127.4 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.001">50.001 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">19:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="37.8">37.8 MW</td>
+              <td data-label="Cluster Load" data-value="29.9">29.9 MW</td>
+              <td data-label="Storage SoC" data-value="65.6">65.6%</td>
+              <td data-label="Carbon Intensity" data-value="125.5">125.5 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.016">50.016 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">20:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="18.9">18.9 MW</td>
+              <td data-label="Cluster Load" data-value="26.0">26.0 MW</td>
+              <td data-label="Storage SoC" data-value="58.8">58.8%</td>
+              <td data-label="Carbon Intensity" data-value="138.8">138.8 g/kWh</td>
+              <td data-label="Bus Freq" data-value="49.986">49.986 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-info">BESS Assist</span></td>
+            </tr>
+            <tr>
+              <th scope="row">21:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="21.6">21.6 MW</td>
+              <td data-label="Cluster Load" data-value="23.1">23.1 MW</td>
+              <td data-label="Storage SoC" data-value="61.3">61.3%</td>
+              <td data-label="Carbon Intensity" data-value="136.9">136.9 g/kWh</td>
+              <td data-label="Bus Freq" data-value="49.997">49.997 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-info">BESS Assist</span></td>
+            </tr>
+            <tr>
+              <th scope="row">22:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="24.3">24.3 MW</td>
+              <td data-label="Cluster Load" data-value="21.4">21.4 MW</td>
+              <td data-label="Storage SoC" data-value="63.3">63.3%</td>
+              <td data-label="Carbon Intensity" data-value="135.0">135.0 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.006">50.006 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+            <tr>
+              <th scope="row">23:00 UTC</th>
+              <td data-label="Clean Gen" data-value="0.0">0.0 MW</td>
+              <td data-label="Flex Wind" data-value="27.0">27.0 MW</td>
+              <td data-label="Cluster Load" data-value="21.1">21.1 MW</td>
+              <td data-label="Storage SoC" data-value="64.7">64.7%</td>
+              <td data-label="Carbon Intensity" data-value="133.1">133.1 g/kWh</td>
+              <td data-label="Bus Freq" data-value="50.012">50.012 Hz</td>
+              <td data-label="Dispatch State"><span class="badge badge-ok">Surplus</span></td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-specs-PB-037" hidden="until-found">
+          <div class="vg-tabpanel-inner">
+            <h2>Attested Configuration Attributes</h2>
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-spec-PB-037">
+              <table class="data-table responsive-stack">
+                <caption id="cap-spec-PB-037">System attributes for PB-037</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Parameter</th>
+                    <th scope="col">Configured Value</th>
+                    <th scope="col">Attestation</th>
+                  </tr>
+                </thead>
+                <tbody>
+            <tr>
+              <th scope="row">id</th>
+              <td data-label="Configured Value">PB-037</td>
+              <td data-label="Verification"><span class="badge badge-ok">Attested</span></td>
+            </tr>
+            <tr>
+              <th scope="row">name</th>
+              <td data-label="Configured Value">Runbook 037: PQC Key Rotation Procedure</td>
+              <td data-label="Verification"><span class="badge badge-ok">Attested</span></td>
+            </tr>
+            <tr>
+              <th scope="row">category</th>
+              <td data-label="Configured Value">PQC Key Rotation</td>
+              <td data-label="Verification"><span class="badge badge-ok">Attested</span></td>
+            </tr>
+            <tr>
+              <th scope="row">slaSec</th>
+              <td data-label="Configured Value">90</td>
+              <td data-label="Verification"><span class="badge badge-ok">Attested</span></td>
+            </tr>
+            <tr>
+              <th scope="row">severity</th>
+              <td data-label="Configured Value">SEV-3</td>
+              <td data-label="Verification"><span class="badge badge-ok">Attested</span></td>
+            </tr>
+            <tr>
+              <th scope="row">owner</th>
+              <td data-label="Configured Value">Autonomous Grid SRE Squad 2</td>
+              <td data-label="Verification"><span class="badge badge-ok">Attested</span></td>
+            </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div role="tabpanel" aria-labelledby="tab-check-PB-037" hidden="until-found">
+          <div class="vg-tabpanel-inner">
+            <div class="card-header">
+              <h2>Operational Verification Checklist</h2>
+              <div class="btn-group">
+                <span class="badge badge-ok" data-checklist-progress="chk-pb-037">0 / 6 steps verified</span>
+                <button class="btn btn-sm" type="button" data-checklist-reset="chk-pb-037">Reset</button>
+              </div>
+            </div>
+            <ul class="checklist" data-checklist-id="chk-pb-037">
+            <li>
+              <input type="checkbox" id="chk-pb-037-1">
+              <label for="chk-pb-037-1">Verify PB-037 post-quantum mTLS handshake (ML-KEM-1024 + ML-DSA-87)</label>
+            </li>
+            <li>
+              <input type="checkbox" id="chk-pb-037-2">
+              <label for="chk-pb-037-2">Confirm primary telemetry bus sync and harmonic THD &lt; 1.8% on Runbook 037: PQC Key Rotation Procedure</label>
+            </li>
+            <li>
+              <input type="checkbox" id="chk-pb-037-3">
+              <label for="chk-pb-037-3">Validate automated N-1 failover &amp; grid-forming droop threshold parameters</label>
+            </li>
+            <li>
+              <input type="checkbox" id="chk-pb-037-4">
+              <label for="chk-pb-037-4">Confirm carbon-intensity feed freshness (&lt; 60s lag) for workload shifting</label>
+            </li>
+            <li>
+              <input type="checkbox" id="chk-pb-037-5">
+              <label for="chk-pb-037-5">Verify solid-state BESS / thermal buffer state-of-health guardrails</label>
+            </li>
+            <li>
+              <input type="checkbox" id="chk-pb-037-6">
+              <label for="chk-pb-037-6">Export signed CSRD / 24-7 Hourly CFE attestation ledger snapshot</label>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pager-nav" aria-label="Sequential Resilience Playbook Navigation">
+      <a class="btn" href="pb-036.html">&larr; PB-036: Runbook 036: Black-Start Recovery Procedure</a>
+      <a class="btn" href="../../playbooks.html">All Resilience Playbooks</a>
+      <a class="btn" href="pb-038.html">PB-038: Runbook 038: Thermal Runaway Guard Procedure &rarr;</a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>VeridianGrid OS v4.2</strong>
+        <p>Autonomous Clean-Energy Microgrids, Carbon-Aware Edge AI Orchestration &amp; Post-Quantum Telemetry.</p>
+      </div>
+      <div>
+        <strong>Energy &amp; Grid Modules</strong>
+        <ul class="footer-links">
+          <li><a href="../../grid-command.html">Autonomous Microgrid Command</a></li>
+          <li><a href="../../digital-twin.html">Substation Digital Twin</a></li>
+          <li><a href="../../battery-storage.html">Solid-State BESS Optimizer</a></li>
+          <li><a href="../../hydrogen-ops.html">Green Hydrogen Electrolyzers</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Compute &amp; Security</strong>
+        <ul class="footer-links">
+          <li><a href="../../carbon-scheduler.html">Carbon-Aware AI Scheduler</a></li>
+          <li><a href="../../edge-ai-clusters.html">Edge AI Compute Directory</a></li>
+          <li><a href="../../quantum-security.html">ML-KEM / ML-DSA Telemetry</a></li>
+          <li><a href="../../api-playground.html">OpenADR &amp; IEC-61850 API</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Governance &amp; Ops</strong>
+        <ul class="footer-links">
+          <li><a href="../../climate-compliance.html">24/7 CFE &amp; CSRD Audit</a></li>
+          <li><a href="../../hardware-catalog.html">Hardware &amp; DER Specs</a></li>
+          <li><a href="../../playbooks.html">Grid Resilience Playbooks</a></li>
+          <li><a href="../../settings.html">System Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="vg-search-dialog" class="vg-dialog" aria-labelledby="vg-search-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-search-title">Global Command &amp; Route Search</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-search-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="vg-search-input">Search microgrids, AI clusters, PQC protocols, hardware specs, or playbooks</label>
+        <input id="vg-search-input" type="search" placeholder="Type e.g. Nordic, ML-KEM, BESS, Cluster, Black-Start..." autofocus>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter search by domain">
+        <button class="filter-pill" type="button" data-search-cat="all" aria-pressed="true">All (454)</button>
+        <button class="filter-pill" type="button" data-search-cat="Hub" aria-pressed="false">Hubs</button>
+        <button class="filter-pill" type="button" data-search-cat="Microgrid" aria-pressed="false">Microgrids</button>
+        <button class="filter-pill" type="button" data-search-cat="Cluster" aria-pressed="false">AI Clusters</button>
+        <button class="filter-pill" type="button" data-search-cat="Protocol" aria-pressed="false">Protocols</button>
+        <button class="filter-pill" type="button" data-search-cat="Hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-pill" type="button" data-search-cat="Playbook" aria-pressed="false">Playbooks</button>
+      </div>
+      <p id="vg-search-count" class="kpi-label">454 routes indexed</p>
+      <ul id="vg-search-results" class="search-results-list"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" command="close" commandfor="vg-search-dialog">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="vg-detail-dialog" class="vg-dialog" aria-labelledby="vg-detail-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-detail-title">Telemetry Envelope Inspector</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-detail-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="vg-detail-meta" class="badge badge-info"></p>
+      <pre id="vg-detail-body"></pre>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" data-copy-target="vg-detail-body" data-copy-label="Telemetry JSON">Copy Payload</button>
+      <button class="btn btn-primary" type="button" command="close" commandfor="vg-detail-dialog">Acknowledge</button>
+    </div>
+  </dialog>
+
+  <script defer src="../../assets/js/data/search-index.js"></script>
+  <script defer src="../../assets/js/core/app-shell.js"></script>
+  <script defer src="../../assets/js/core/ui-primitives.js"></script>
+  <script defer src="../../assets/js/engines/simulators.js"></script>
+</body>
+</html>

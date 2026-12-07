@@ -1,0 +1,168 @@
+/* VeridianGrid OS — Responsive & Sortable Data Tables */
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 0.65rem;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 75dvh);
+  border: 1px solid var(--vg-border);
+  border-radius: var(--radius-md);
+  background: var(--vg-bg-surface);
+  container-type: inline-size;
+}
+
+.data-table {
+  inline-size: 100%;
+  min-inline-size: 40rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table caption {
+  text-align: start;
+  padding: 0.7rem 0.95rem;
+  font-weight: 700;
+  color: var(--vg-text);
+  background: var(--vg-bg-elevated);
+  border-block-end: 1px solid var(--vg-border);
+}
+
+.data-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--vg-bg-elevated);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.62rem 0.85rem;
+  border-block-end: 1px solid var(--vg-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.data-table thead th {
+  font-weight: 700;
+  color: var(--vg-text);
+  border-block-end: 2px solid var(--vg-border-strong);
+  white-space: nowrap;
+}
+
+.data-table thead th:has(> button) {
+  padding: 0;
+}
+
+.data-table thead th > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.62rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.data-table thead th > button:hover {
+  background: var(--vg-bg-subtle);
+}
+
+.sort-indicator {
+  inline-size: 1em;
+  display: inline-block;
+  text-align: center;
+  opacity: 0.45;
+}
+
+th[aria-sort="ascending"] .sort-indicator::before {
+  content: "▲";
+  opacity: 1;
+}
+
+th[aria-sort="descending"] .sort-indicator::before {
+  content: "▼";
+  opacity: 1;
+}
+
+th:not([aria-sort]) .sort-indicator::before {
+  content: "⇅";
+}
+
+.data-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--vg-bg-surface);
+  font-weight: 650;
+}
+
+.data-table tbody tr:hover td,
+.data-table tbody tr:hover th {
+  background: var(--vg-bg-elevated);
+}
+
+.data-table tbody tr {
+  view-transition-name: match-element;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* Container-aware responsive card stack below 580px */
+@container (width < 580px) {
+  .data-table.responsive-stack,
+  .data-table.responsive-stack thead,
+  .data-table.responsive-stack tbody,
+  .data-table.responsive-stack tr,
+  .data-table.responsive-stack th,
+  .data-table.responsive-stack td {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .data-table.responsive-stack thead {
+    display: none;
+  }
+
+  .data-table.responsive-stack tbody tr {
+    margin: 0.65rem;
+    border: 1px solid var(--vg-border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .data-table.responsive-stack tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--vg-bg-elevated);
+    border-block-end: 1px solid var(--vg-border);
+  }
+
+  .data-table.responsive-stack td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--vg-text-muted);
+  }
+}

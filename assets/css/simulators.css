@@ -1,0 +1,101 @@
+/* VeridianGrid OS — Simulators, SVG Schematics & Charts */
+.sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+}
+
+@media (min-width: 56rem) {
+  .sim-layout {
+    grid-template-columns: minmax(17rem, 22rem) minmax(0, 1fr);
+  }
+}
+
+.sim-controls {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--vg-border);
+  border-radius: var(--radius-md);
+  background: var(--vg-bg-elevated);
+  align-content: start;
+}
+
+.sim-output {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.chart-frame {
+  inline-size: 100%;
+  padding: 0.9rem;
+  border: 1px solid var(--vg-border);
+  border-radius: var(--radius-md);
+  background: var(--vg-bg-surface);
+  overflow: hidden;
+}
+
+.chart-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.topology-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--vg-border);
+  border-radius: var(--radius-md);
+  background: var(--vg-bg-elevated);
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.metric-tile {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--vg-border);
+  border-radius: var(--radius-md);
+  background: var(--vg-bg-elevated);
+}
+
+.metric-tile strong {
+  display: block;
+  font-size: 1.18rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vg-text);
+}
+
+.metric-tile span {
+  font-size: var(--text-xs);
+  color: var(--vg-text-muted);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-pill {
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--vg-border-strong);
+  background: var(--vg-bg-elevated);
+  color: var(--vg-text-secondary);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--vg-brand);
+  border-color: var(--vg-brand);
+  color: var(--vg-on-brand);
+}

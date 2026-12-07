@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autonomous Microgrid Command Center — VeridianGrid OS</title>
+  <meta name="description" content="Monitor and dispatch grid-forming substations, inverter droop curves, and solid-state battery buffers across 12 global clean-energy corridors.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+  <script>window.VG_BASE = "";</script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/dialogs.css">
+  <link rel="stylesheet" href="assets/css/tabs.css">
+  <link rel="stylesheet" href="assets/css/simulators.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-mark" aria-hidden="true">VG</span>
+        <span>VeridianGrid OS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Overview</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-grid-sub" popovertarget="nav-grid-sub">
+              <span>Grid &amp; Energy</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-grid-sub" class="dropdown-list">
+              <li><a href="grid-command.html" aria-current="page">Microgrid Command (120)</a></li>
+              <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+              <li><a href="battery-storage.html">Solid-State BESS</a></li>
+              <li><a href="hydrogen-ops.html">Green Hydrogen Ops</a></li>
+              <li><a href="ev-v2g-fleet.html">EV V2G Fleet</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ai-sub" popovertarget="nav-ai-sub">
+              <span>AI &amp; Security</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ai-sub" class="dropdown-list">
+              <li><a href="carbon-scheduler.html">Carbon AI Scheduler</a></li>
+              <li><a href="edge-ai-clusters.html">Edge AI Clusters (80)</a></li>
+              <li><a href="quantum-security.html">Post-Quantum Security</a></li>
+              <li><a href="api-playground.html">Protocols &amp; API (100)</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ops-sub" popovertarget="nav-ops-sub">
+              <span>Operations</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ops-sub" class="dropdown-list">
+              <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD</a></li>
+              <li><a href="hardware-catalog.html">Hardware Specs (80)</a></li>
+              <li><a href="playbooks.html">Resilience Playbooks (60)</a></li>
+              <li><a href="settings.html">Platform Preferences</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm" type="button" data-open-search aria-label="Search all 454 routes and modules">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="btn btn-sm theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="icon-dark" aria-hidden="true">&#9790;</span>
+          <span class="label-dark">Dark</span>
+          <span class="icon-light" aria-hidden="true">&#9788;</span>
+          <span class="label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="container page-shell">
+    <section class="hero-banner">
+      <div class="hero-eyebrow">120 Regional Microgrid Digital Twins</div>
+      <h1>Autonomous Microgrid Command Center</h1>
+      <p>Monitor and dispatch grid-forming substations, inverter droop curves, and solid-state battery buffers across 12 global clean-energy corridors.</p>
+    </section>
+    <section class="card">
+      <div class="table-toolbar">
+        <div class="field">
+          <label for="filter-tbl-all-microgrids">Filter All 120 Autonomous Microgrid Digital Twins</label>
+          <input id="filter-tbl-all-microgrids" type="search" data-table-filter="tbl-all-microgrids" placeholder="Filter by ID, region, protocol, or status...">
+        </div>
+        <button class="btn btn-sm" type="button" data-export-csv="tbl-all-microgrids">Export CSV</button>
+      </div>
+      <p class="sr-only" role="status" data-table-status></p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-all-microgrids">
+        <table id="tbl-all-microgrids" class="data-table responsive-stack">
+          <caption id="cap-all-microgrids">All 120 Autonomous Microgrid Digital Twins</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" commandfor="tbl-all-microgrids" command="--sort" aria-description="Sortable"><span>Node ID</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-microgrids" command="--sort" aria-description="Sortable"><span>Region &amp; Mix</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-microgrids" command="--sort" aria-description="Sortable"><span>Capacity</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-microgrids" command="--sort" aria-description="Sortable"><span>BESS</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-microgrids" command="--sort" aria-description="Sortable"><span>Carbon</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-microgrids" command="--sort" aria-description="Sortable"><span>PUE</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-microgrids" command="--sort" aria-description="Sortable"><span>Status</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col">Route</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-001.html">MG-001</a></th>
+              <td data-label="Region & Mix">NO-OSL-001 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="32">32 MW</td>
+              <td data-label="BESS" data-value="67">67 MWh</td>
+              <td data-label="Carbon" data-value="31">31 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-001.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-002.html">MG-002</a></th>
+              <td data-label="Region & Mix">DE-FRA-002 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="39">39 MW</td>
+              <td data-label="BESS" data-value="84">84 MWh</td>
+              <td data-label="Carbon" data-value="50">50 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-002.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-003.html">MG-003</a></th>
+              <td data-label="Region & Mix">US-AUS-003 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="46">46 MW</td>
+              <td data-label="BESS" data-value="101">101 MWh</td>
+              <td data-label="Carbon" data-value="69">69 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-003.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-004.html">MG-004</a></th>
+              <td data-label="Region & Mix">US-SJC-004 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="53">53 MW</td>
+              <td data-label="BESS" data-value="118">118 MWh</td>
+              <td data-label="Carbon" data-value="88">88 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-004.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-005.html">MG-005</a></th>
+              <td data-label="Region & Mix">JP-TYO-005 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="60">60 MW</td>
+              <td data-label="BESS" data-value="135">135 MWh</td>
+              <td data-label="Carbon" data-value="107">107 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-005.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-006.html">MG-006</a></th>
+              <td data-label="Region & Mix">AU-ADL-006 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="67">67 MW</td>
+              <td data-label="BESS" data-value="152">152 MWh</td>
+              <td data-label="Carbon" data-value="126">126 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-006.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-007.html">MG-007</a></th>
+              <td data-label="Region & Mix">CA-YUL-007 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="74">74 MW</td>
+              <td data-label="BESS" data-value="169">169 MWh</td>
+              <td data-label="Carbon" data-value="145">145 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-007.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-008.html">MG-008</a></th>
+              <td data-label="Region & Mix">SG-JUR-008 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="81">81 MW</td>
+              <td data-label="BESS" data-value="186">186 MWh</td>
+              <td data-label="Carbon" data-value="164">164 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-008.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-009.html">MG-009</a></th>
+              <td data-label="Region & Mix">AE-MAS-009 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="88">88 MW</td>
+              <td data-label="BESS" data-value="203">203 MWh</td>
+              <td data-label="Carbon" data-value="183">183 g/kWh</td>
+              <td data-label="PUE" data-value="1.17">1.17</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-009.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-010.html">MG-010</a></th>
+              <td data-label="Region & Mix">BR-SP-010 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="95">95 MW</td>
+              <td data-label="BESS" data-value="220">220 MWh</td>
+              <td data-label="Carbon" data-value="202">202 g/kWh</td>
+              <td data-label="PUE" data-value="1.06">1.06</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-010.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-011.html">MG-011</a></th>
+              <td data-label="Region & Mix">UK-EDI-011 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="102">102 MW</td>
+              <td data-label="BESS" data-value="237">237 MWh</td>
+              <td data-label="Carbon" data-value="221">221 g/kWh</td>
+              <td data-label="PUE" data-value="1.09">1.09</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-011.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-012.html">MG-012</a></th>
+              <td data-label="Region & Mix">IN-GNT-012 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="109">109 MW</td>
+              <td data-label="BESS" data-value="254">254 MWh</td>
+              <td data-label="Carbon" data-value="30">30 g/kWh</td>
+              <td data-label="PUE" data-value="1.12">1.12</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-012.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-013.html">MG-013</a></th>
+              <td data-label="Region & Mix">NO-OSL-013 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="116">116 MW</td>
+              <td data-label="BESS" data-value="271">271 MWh</td>
+              <td data-label="Carbon" data-value="49">49 g/kWh</td>
+              <td data-label="PUE" data-value="1.15">1.15</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-013.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-014.html">MG-014</a></th>
+              <td data-label="Region & Mix">DE-FRA-014 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="123">123 MW</td>
+              <td data-label="BESS" data-value="288">288 MWh</td>
+              <td data-label="Carbon" data-value="68">68 g/kWh</td>
+              <td data-label="PUE" data-value="1.04">1.04</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-014.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-015.html">MG-015</a></th>
+              <td data-label="Region & Mix">US-AUS-015 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="130">130 MW</td>
+              <td data-label="BESS" data-value="260">260 MWh</td>
+              <td data-label="Carbon" data-value="87">87 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-015.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-016.html">MG-016</a></th>
+              <td data-label="Region & Mix">US-SJC-016 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="137">137 MW</td>
+              <td data-label="BESS" data-value="277">277 MWh</td>
+              <td data-label="Carbon" data-value="106">106 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-016.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-017.html">MG-017</a></th>
+              <td data-label="Region & Mix">JP-TYO-017 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="144">144 MW</td>
+              <td data-label="BESS" data-value="294">294 MWh</td>
+              <td data-label="Carbon" data-value="125">125 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-017.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-018.html">MG-018</a></th>
+              <td data-label="Region & Mix">AU-ADL-018 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="151">151 MW</td>
+              <td data-label="BESS" data-value="311">311 MWh</td>
+              <td data-label="Carbon" data-value="144">144 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-018.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-019.html">MG-019</a></th>
+              <td data-label="Region & Mix">CA-YUL-019 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="158">158 MW</td>
+              <td data-label="BESS" data-value="328">328 MWh</td>
+              <td data-label="Carbon" data-value="163">163 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-019.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-020.html">MG-020</a></th>
+              <td data-label="Region & Mix">SG-JUR-020 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="25">25 MW</td>
+              <td data-label="BESS" data-value="65">65 MWh</td>
+              <td data-label="Carbon" data-value="182">182 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-020.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-021.html">MG-021</a></th>
+              <td data-label="Region & Mix">AE-MAS-021 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="32">32 MW</td>
+              <td data-label="BESS" data-value="82">82 MWh</td>
+              <td data-label="Carbon" data-value="201">201 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-021.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-022.html">MG-022</a></th>
+              <td data-label="Region & Mix">BR-SP-022 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="39">39 MW</td>
+              <td data-label="BESS" data-value="99">99 MWh</td>
+              <td data-label="Carbon" data-value="220">220 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-022.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-023.html">MG-023</a></th>
+              <td data-label="Region & Mix">UK-EDI-023 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="46">46 MW</td>
+              <td data-label="BESS" data-value="116">116 MWh</td>
+              <td data-label="Carbon" data-value="29">29 g/kWh</td>
+              <td data-label="PUE" data-value="1.17">1.17</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-023.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-024.html">MG-024</a></th>
+              <td data-label="Region & Mix">IN-GNT-024 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="53">53 MW</td>
+              <td data-label="BESS" data-value="133">133 MWh</td>
+              <td data-label="Carbon" data-value="48">48 g/kWh</td>
+              <td data-label="PUE" data-value="1.06">1.06</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-024.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-025.html">MG-025</a></th>
+              <td data-label="Region & Mix">NO-OSL-025 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="60">60 MW</td>
+              <td data-label="BESS" data-value="150">150 MWh</td>
+              <td data-label="Carbon" data-value="67">67 g/kWh</td>
+              <td data-label="PUE" data-value="1.09">1.09</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-025.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-026.html">MG-026</a></th>
+              <td data-label="Region & Mix">DE-FRA-026 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="67">67 MW</td>
+              <td data-label="BESS" data-value="167">167 MWh</td>
+              <td data-label="Carbon" data-value="86">86 g/kWh</td>
+              <td data-label="PUE" data-value="1.12">1.12</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-026.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-027.html">MG-027</a></th>
+              <td data-label="Region & Mix">US-AUS-027 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="74">74 MW</td>
+              <td data-label="BESS" data-value="184">184 MWh</td>
+              <td data-label="Carbon" data-value="105">105 g/kWh</td>
+              <td data-label="PUE" data-value="1.15">1.15</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-027.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-028.html">MG-028</a></th>
+              <td data-label="Region & Mix">US-SJC-028 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="81">81 MW</td>
+              <td data-label="BESS" data-value="201">201 MWh</td>
+              <td data-label="Carbon" data-value="124">124 g/kWh</td>
+              <td data-label="PUE" data-value="1.04">1.04</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-028.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-029.html">MG-029</a></th>
+              <td data-label="Region & Mix">JP-TYO-029 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="88">88 MW</td>
+              <td data-label="BESS" data-value="218">218 MWh</td>
+              <td data-label="Carbon" data-value="143">143 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-029.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-030.html">MG-030</a></th>
+              <td data-label="Region & Mix">AU-ADL-030 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="95">95 MW</td>
+              <td data-label="BESS" data-value="190">190 MWh</td>
+              <td data-label="Carbon" data-value="162">162 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-030.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-031.html">MG-031</a></th>
+              <td data-label="Region & Mix">CA-YUL-031 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="102">102 MW</td>
+              <td data-label="BESS" data-value="207">207 MWh</td>
+              <td data-label="Carbon" data-value="181">181 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-031.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-032.html">MG-032</a></th>
+              <td data-label="Region & Mix">SG-JUR-032 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="109">109 MW</td>
+              <td data-label="BESS" data-value="224">224 MWh</td>
+              <td data-label="Carbon" data-value="200">200 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-032.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-033.html">MG-033</a></th>
+              <td data-label="Region & Mix">AE-MAS-033 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="116">116 MW</td>
+              <td data-label="BESS" data-value="241">241 MWh</td>
+              <td data-label="Carbon" data-value="219">219 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-033.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-034.html">MG-034</a></th>
+              <td data-label="Region & Mix">BR-SP-034 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="123">123 MW</td>
+              <td data-label="BESS" data-value="258">258 MWh</td>
+              <td data-label="Carbon" data-value="28">28 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-034.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-035.html">MG-035</a></th>
+              <td data-label="Region & Mix">UK-EDI-035 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="130">130 MW</td>
+              <td data-label="BESS" data-value="275">275 MWh</td>
+              <td data-label="Carbon" data-value="47">47 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-035.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-036.html">MG-036</a></th>
+              <td data-label="Region & Mix">IN-GNT-036 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="137">137 MW</td>
+              <td data-label="BESS" data-value="292">292 MWh</td>
+              <td data-label="Carbon" data-value="66">66 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-036.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-037.html">MG-037</a></th>
+              <td data-label="Region & Mix">NO-OSL-037 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="144">144 MW</td>
+              <td data-label="BESS" data-value="309">309 MWh</td>
+              <td data-label="Carbon" data-value="85">85 g/kWh</td>
+              <td data-label="PUE" data-value="1.17">1.17</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-037.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-038.html">MG-038</a></th>
+              <td data-label="Region & Mix">DE-FRA-038 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="151">151 MW</td>
+              <td data-label="BESS" data-value="326">326 MWh</td>
+              <td data-label="Carbon" data-value="104">104 g/kWh</td>
+              <td data-label="PUE" data-value="1.06">1.06</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-038.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-039.html">MG-039</a></th>
+              <td data-label="Region & Mix">US-AUS-039 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="158">158 MW</td>
+              <td data-label="BESS" data-value="343">343 MWh</td>
+              <td data-label="Carbon" data-value="123">123 g/kWh</td>
+              <td data-label="PUE" data-value="1.09">1.09</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-039.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-040.html">MG-040</a></th>
+              <td data-label="Region & Mix">US-SJC-040 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="25">25 MW</td>
+              <td data-label="BESS" data-value="80">80 MWh</td>
+              <td data-label="Carbon" data-value="142">142 g/kWh</td>
+              <td data-label="PUE" data-value="1.12">1.12</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-040.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-041.html">MG-041</a></th>
+              <td data-label="Region & Mix">JP-TYO-041 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="32">32 MW</td>
+              <td data-label="BESS" data-value="97">97 MWh</td>
+              <td data-label="Carbon" data-value="161">161 g/kWh</td>
+              <td data-label="PUE" data-value="1.15">1.15</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-041.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-042.html">MG-042</a></th>
+              <td data-label="Region & Mix">AU-ADL-042 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="39">39 MW</td>
+              <td data-label="BESS" data-value="114">114 MWh</td>
+              <td data-label="Carbon" data-value="180">180 g/kWh</td>
+              <td data-label="PUE" data-value="1.04">1.04</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-042.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-043.html">MG-043</a></th>
+              <td data-label="Region & Mix">CA-YUL-043 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="46">46 MW</td>
+              <td data-label="BESS" data-value="131">131 MWh</td>
+              <td data-label="Carbon" data-value="199">199 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-043.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-044.html">MG-044</a></th>
+              <td data-label="Region & Mix">SG-JUR-044 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="53">53 MW</td>
+              <td data-label="BESS" data-value="148">148 MWh</td>
+              <td data-label="Carbon" data-value="218">218 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-044.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-045.html">MG-045</a></th>
+              <td data-label="Region & Mix">AE-MAS-045 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="60">60 MW</td>
+              <td data-label="BESS" data-value="120">120 MWh</td>
+              <td data-label="Carbon" data-value="27">27 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-045.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-046.html">MG-046</a></th>
+              <td data-label="Region & Mix">BR-SP-046 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="67">67 MW</td>
+              <td data-label="BESS" data-value="137">137 MWh</td>
+              <td data-label="Carbon" data-value="46">46 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-046.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-047.html">MG-047</a></th>
+              <td data-label="Region & Mix">UK-EDI-047 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="74">74 MW</td>
+              <td data-label="BESS" data-value="154">154 MWh</td>
+              <td data-label="Carbon" data-value="65">65 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-047.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-048.html">MG-048</a></th>
+              <td data-label="Region & Mix">IN-GNT-048 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="81">81 MW</td>
+              <td data-label="BESS" data-value="171">171 MWh</td>
+              <td data-label="Carbon" data-value="84">84 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-048.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-049.html">MG-049</a></th>
+              <td data-label="Region & Mix">NO-OSL-049 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="88">88 MW</td>
+              <td data-label="BESS" data-value="188">188 MWh</td>
+              <td data-label="Carbon" data-value="103">103 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-049.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-050.html">MG-050</a></th>
+              <td data-label="Region & Mix">DE-FRA-050 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="95">95 MW</td>
+              <td data-label="BESS" data-value="205">205 MWh</td>
+              <td data-label="Carbon" data-value="122">122 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-050.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-051.html">MG-051</a></th>
+              <td data-label="Region & Mix">US-AUS-051 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="102">102 MW</td>
+              <td data-label="BESS" data-value="222">222 MWh</td>
+              <td data-label="Carbon" data-value="141">141 g/kWh</td>
+              <td data-label="PUE" data-value="1.17">1.17</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-051.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-052.html">MG-052</a></th>
+              <td data-label="Region & Mix">US-SJC-052 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="109">109 MW</td>
+              <td data-label="BESS" data-value="239">239 MWh</td>
+              <td data-label="Carbon" data-value="160">160 g/kWh</td>
+              <td data-label="PUE" data-value="1.06">1.06</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-052.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-053.html">MG-053</a></th>
+              <td data-label="Region & Mix">JP-TYO-053 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="116">116 MW</td>
+              <td data-label="BESS" data-value="256">256 MWh</td>
+              <td data-label="Carbon" data-value="179">179 g/kWh</td>
+              <td data-label="PUE" data-value="1.09">1.09</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-053.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-054.html">MG-054</a></th>
+              <td data-label="Region & Mix">AU-ADL-054 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="123">123 MW</td>
+              <td data-label="BESS" data-value="273">273 MWh</td>
+              <td data-label="Carbon" data-value="198">198 g/kWh</td>
+              <td data-label="PUE" data-value="1.12">1.12</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-054.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-055.html">MG-055</a></th>
+              <td data-label="Region & Mix">CA-YUL-055 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="130">130 MW</td>
+              <td data-label="BESS" data-value="290">290 MWh</td>
+              <td data-label="Carbon" data-value="217">217 g/kWh</td>
+              <td data-label="PUE" data-value="1.15">1.15</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-055.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-056.html">MG-056</a></th>
+              <td data-label="Region & Mix">SG-JUR-056 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="137">137 MW</td>
+              <td data-label="BESS" data-value="307">307 MWh</td>
+              <td data-label="Carbon" data-value="26">26 g/kWh</td>
+              <td data-label="PUE" data-value="1.04">1.04</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-056.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-057.html">MG-057</a></th>
+              <td data-label="Region & Mix">AE-MAS-057 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="144">144 MW</td>
+              <td data-label="BESS" data-value="324">324 MWh</td>
+              <td data-label="Carbon" data-value="45">45 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-057.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-058.html">MG-058</a></th>
+              <td data-label="Region & Mix">BR-SP-058 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="151">151 MW</td>
+              <td data-label="BESS" data-value="341">341 MWh</td>
+              <td data-label="Carbon" data-value="64">64 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-058.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-059.html">MG-059</a></th>
+              <td data-label="Region & Mix">UK-EDI-059 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="158">158 MW</td>
+              <td data-label="BESS" data-value="358">358 MWh</td>
+              <td data-label="Carbon" data-value="83">83 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-059.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-060.html">MG-060</a></th>
+              <td data-label="Region & Mix">IN-GNT-060 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="25">25 MW</td>
+              <td data-label="BESS" data-value="50">50 MWh</td>
+              <td data-label="Carbon" data-value="102">102 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-060.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-061.html">MG-061</a></th>
+              <td data-label="Region & Mix">NO-OSL-061 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="32">32 MW</td>
+              <td data-label="BESS" data-value="67">67 MWh</td>
+              <td data-label="Carbon" data-value="121">121 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-061.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-062.html">MG-062</a></th>
+              <td data-label="Region & Mix">DE-FRA-062 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="39">39 MW</td>
+              <td data-label="BESS" data-value="84">84 MWh</td>
+              <td data-label="Carbon" data-value="140">140 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-062.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-063.html">MG-063</a></th>
+              <td data-label="Region & Mix">US-AUS-063 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="46">46 MW</td>
+              <td data-label="BESS" data-value="101">101 MWh</td>
+              <td data-label="Carbon" data-value="159">159 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-063.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-064.html">MG-064</a></th>
+              <td data-label="Region & Mix">US-SJC-064 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="53">53 MW</td>
+              <td data-label="BESS" data-value="118">118 MWh</td>
+              <td data-label="Carbon" data-value="178">178 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-064.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-065.html">MG-065</a></th>
+              <td data-label="Region & Mix">JP-TYO-065 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="60">60 MW</td>
+              <td data-label="BESS" data-value="135">135 MWh</td>
+              <td data-label="Carbon" data-value="197">197 g/kWh</td>
+              <td data-label="PUE" data-value="1.17">1.17</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-065.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-066.html">MG-066</a></th>
+              <td data-label="Region & Mix">AU-ADL-066 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="67">67 MW</td>
+              <td data-label="BESS" data-value="152">152 MWh</td>
+              <td data-label="Carbon" data-value="216">216 g/kWh</td>
+              <td data-label="PUE" data-value="1.06">1.06</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-066.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-067.html">MG-067</a></th>
+              <td data-label="Region & Mix">CA-YUL-067 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="74">74 MW</td>
+              <td data-label="BESS" data-value="169">169 MWh</td>
+              <td data-label="Carbon" data-value="25">25 g/kWh</td>
+              <td data-label="PUE" data-value="1.09">1.09</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-067.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-068.html">MG-068</a></th>
+              <td data-label="Region & Mix">SG-JUR-068 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="81">81 MW</td>
+              <td data-label="BESS" data-value="186">186 MWh</td>
+              <td data-label="Carbon" data-value="44">44 g/kWh</td>
+              <td data-label="PUE" data-value="1.12">1.12</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-068.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-069.html">MG-069</a></th>
+              <td data-label="Region & Mix">AE-MAS-069 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="88">88 MW</td>
+              <td data-label="BESS" data-value="203">203 MWh</td>
+              <td data-label="Carbon" data-value="63">63 g/kWh</td>
+              <td data-label="PUE" data-value="1.15">1.15</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-069.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-070.html">MG-070</a></th>
+              <td data-label="Region & Mix">BR-SP-070 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="95">95 MW</td>
+              <td data-label="BESS" data-value="220">220 MWh</td>
+              <td data-label="Carbon" data-value="82">82 g/kWh</td>
+              <td data-label="PUE" data-value="1.04">1.04</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-070.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-071.html">MG-071</a></th>
+              <td data-label="Region & Mix">UK-EDI-071 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="102">102 MW</td>
+              <td data-label="BESS" data-value="237">237 MWh</td>
+              <td data-label="Carbon" data-value="101">101 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-071.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-072.html">MG-072</a></th>
+              <td data-label="Region & Mix">IN-GNT-072 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="109">109 MW</td>
+              <td data-label="BESS" data-value="254">254 MWh</td>
+              <td data-label="Carbon" data-value="120">120 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-072.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-073.html">MG-073</a></th>
+              <td data-label="Region & Mix">NO-OSL-073 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="116">116 MW</td>
+              <td data-label="BESS" data-value="271">271 MWh</td>
+              <td data-label="Carbon" data-value="139">139 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-073.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-074.html">MG-074</a></th>
+              <td data-label="Region & Mix">DE-FRA-074 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="123">123 MW</td>
+              <td data-label="BESS" data-value="288">288 MWh</td>
+              <td data-label="Carbon" data-value="158">158 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-074.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-075.html">MG-075</a></th>
+              <td data-label="Region & Mix">US-AUS-075 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="130">130 MW</td>
+              <td data-label="BESS" data-value="260">260 MWh</td>
+              <td data-label="Carbon" data-value="177">177 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-075.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-076.html">MG-076</a></th>
+              <td data-label="Region & Mix">US-SJC-076 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="137">137 MW</td>
+              <td data-label="BESS" data-value="277">277 MWh</td>
+              <td data-label="Carbon" data-value="196">196 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-076.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-077.html">MG-077</a></th>
+              <td data-label="Region & Mix">JP-TYO-077 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="144">144 MW</td>
+              <td data-label="BESS" data-value="294">294 MWh</td>
+              <td data-label="Carbon" data-value="215">215 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-077.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-078.html">MG-078</a></th>
+              <td data-label="Region & Mix">AU-ADL-078 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="151">151 MW</td>
+              <td data-label="BESS" data-value="311">311 MWh</td>
+              <td data-label="Carbon" data-value="24">24 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-078.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-079.html">MG-079</a></th>
+              <td data-label="Region & Mix">CA-YUL-079 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="158">158 MW</td>
+              <td data-label="BESS" data-value="328">328 MWh</td>
+              <td data-label="Carbon" data-value="43">43 g/kWh</td>
+              <td data-label="PUE" data-value="1.17">1.17</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-079.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-080.html">MG-080</a></th>
+              <td data-label="Region & Mix">SG-JUR-080 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="25">25 MW</td>
+              <td data-label="BESS" data-value="65">65 MWh</td>
+              <td data-label="Carbon" data-value="62">62 g/kWh</td>
+              <td data-label="PUE" data-value="1.06">1.06</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-080.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-081.html">MG-081</a></th>
+              <td data-label="Region & Mix">AE-MAS-081 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="32">32 MW</td>
+              <td data-label="BESS" data-value="82">82 MWh</td>
+              <td data-label="Carbon" data-value="81">81 g/kWh</td>
+              <td data-label="PUE" data-value="1.09">1.09</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-081.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-082.html">MG-082</a></th>
+              <td data-label="Region & Mix">BR-SP-082 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="39">39 MW</td>
+              <td data-label="BESS" data-value="99">99 MWh</td>
+              <td data-label="Carbon" data-value="100">100 g/kWh</td>
+              <td data-label="PUE" data-value="1.12">1.12</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-082.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-083.html">MG-083</a></th>
+              <td data-label="Region & Mix">UK-EDI-083 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="46">46 MW</td>
+              <td data-label="BESS" data-value="116">116 MWh</td>
+              <td data-label="Carbon" data-value="119">119 g/kWh</td>
+              <td data-label="PUE" data-value="1.15">1.15</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-083.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-084.html">MG-084</a></th>
+              <td data-label="Region & Mix">IN-GNT-084 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="53">53 MW</td>
+              <td data-label="BESS" data-value="133">133 MWh</td>
+              <td data-label="Carbon" data-value="138">138 g/kWh</td>
+              <td data-label="PUE" data-value="1.04">1.04</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-084.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-085.html">MG-085</a></th>
+              <td data-label="Region & Mix">NO-OSL-085 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="60">60 MW</td>
+              <td data-label="BESS" data-value="150">150 MWh</td>
+              <td data-label="Carbon" data-value="157">157 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-085.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-086.html">MG-086</a></th>
+              <td data-label="Region & Mix">DE-FRA-086 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="67">67 MW</td>
+              <td data-label="BESS" data-value="167">167 MWh</td>
+              <td data-label="Carbon" data-value="176">176 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-086.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-087.html">MG-087</a></th>
+              <td data-label="Region & Mix">US-AUS-087 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="74">74 MW</td>
+              <td data-label="BESS" data-value="184">184 MWh</td>
+              <td data-label="Carbon" data-value="195">195 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-087.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-088.html">MG-088</a></th>
+              <td data-label="Region & Mix">US-SJC-088 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="81">81 MW</td>
+              <td data-label="BESS" data-value="201">201 MWh</td>
+              <td data-label="Carbon" data-value="214">214 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-088.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-089.html">MG-089</a></th>
+              <td data-label="Region & Mix">JP-TYO-089 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="88">88 MW</td>
+              <td data-label="BESS" data-value="218">218 MWh</td>
+              <td data-label="Carbon" data-value="23">23 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-089.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-090.html">MG-090</a></th>
+              <td data-label="Region & Mix">AU-ADL-090 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="95">95 MW</td>
+              <td data-label="BESS" data-value="190">190 MWh</td>
+              <td data-label="Carbon" data-value="42">42 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-090.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-091.html">MG-091</a></th>
+              <td data-label="Region & Mix">CA-YUL-091 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="102">102 MW</td>
+              <td data-label="BESS" data-value="207">207 MWh</td>
+              <td data-label="Carbon" data-value="61">61 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-091.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-092.html">MG-092</a></th>
+              <td data-label="Region & Mix">SG-JUR-092 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="109">109 MW</td>
+              <td data-label="BESS" data-value="224">224 MWh</td>
+              <td data-label="Carbon" data-value="80">80 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-092.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-093.html">MG-093</a></th>
+              <td data-label="Region & Mix">AE-MAS-093 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="116">116 MW</td>
+              <td data-label="BESS" data-value="241">241 MWh</td>
+              <td data-label="Carbon" data-value="99">99 g/kWh</td>
+              <td data-label="PUE" data-value="1.17">1.17</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-093.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-094.html">MG-094</a></th>
+              <td data-label="Region & Mix">BR-SP-094 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="123">123 MW</td>
+              <td data-label="BESS" data-value="258">258 MWh</td>
+              <td data-label="Carbon" data-value="118">118 g/kWh</td>
+              <td data-label="PUE" data-value="1.06">1.06</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-094.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-095.html">MG-095</a></th>
+              <td data-label="Region & Mix">UK-EDI-095 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="130">130 MW</td>
+              <td data-label="BESS" data-value="275">275 MWh</td>
+              <td data-label="Carbon" data-value="137">137 g/kWh</td>
+              <td data-label="PUE" data-value="1.09">1.09</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-095.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-096.html">MG-096</a></th>
+              <td data-label="Region & Mix">IN-GNT-096 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="137">137 MW</td>
+              <td data-label="BESS" data-value="292">292 MWh</td>
+              <td data-label="Carbon" data-value="156">156 g/kWh</td>
+              <td data-label="PUE" data-value="1.12">1.12</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-096.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-097.html">MG-097</a></th>
+              <td data-label="Region & Mix">NO-OSL-097 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="144">144 MW</td>
+              <td data-label="BESS" data-value="309">309 MWh</td>
+              <td data-label="Carbon" data-value="175">175 g/kWh</td>
+              <td data-label="PUE" data-value="1.15">1.15</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-097.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-098.html">MG-098</a></th>
+              <td data-label="Region & Mix">DE-FRA-098 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="151">151 MW</td>
+              <td data-label="BESS" data-value="326">326 MWh</td>
+              <td data-label="Carbon" data-value="194">194 g/kWh</td>
+              <td data-label="PUE" data-value="1.04">1.04</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-098.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-099.html">MG-099</a></th>
+              <td data-label="Region & Mix">US-AUS-099 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="158">158 MW</td>
+              <td data-label="BESS" data-value="343">343 MWh</td>
+              <td data-label="Carbon" data-value="213">213 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-099.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-100.html">MG-100</a></th>
+              <td data-label="Region & Mix">US-SJC-100 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="25">25 MW</td>
+              <td data-label="BESS" data-value="80">80 MWh</td>
+              <td data-label="Carbon" data-value="22">22 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-100.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-101.html">MG-101</a></th>
+              <td data-label="Region & Mix">JP-TYO-101 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="32">32 MW</td>
+              <td data-label="BESS" data-value="97">97 MWh</td>
+              <td data-label="Carbon" data-value="41">41 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-101.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-102.html">MG-102</a></th>
+              <td data-label="Region & Mix">AU-ADL-102 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="39">39 MW</td>
+              <td data-label="BESS" data-value="114">114 MWh</td>
+              <td data-label="Carbon" data-value="60">60 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-102.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-103.html">MG-103</a></th>
+              <td data-label="Region & Mix">CA-YUL-103 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="46">46 MW</td>
+              <td data-label="BESS" data-value="131">131 MWh</td>
+              <td data-label="Carbon" data-value="79">79 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-103.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-104.html">MG-104</a></th>
+              <td data-label="Region & Mix">SG-JUR-104 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="53">53 MW</td>
+              <td data-label="BESS" data-value="148">148 MWh</td>
+              <td data-label="Carbon" data-value="98">98 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-104.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-105.html">MG-105</a></th>
+              <td data-label="Region & Mix">AE-MAS-105 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="60">60 MW</td>
+              <td data-label="BESS" data-value="120">120 MWh</td>
+              <td data-label="Carbon" data-value="117">117 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-105.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-106.html">MG-106</a></th>
+              <td data-label="Region & Mix">BR-SP-106 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="67">67 MW</td>
+              <td data-label="BESS" data-value="137">137 MWh</td>
+              <td data-label="Carbon" data-value="136">136 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-106.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-107.html">MG-107</a></th>
+              <td data-label="Region & Mix">UK-EDI-107 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="74">74 MW</td>
+              <td data-label="BESS" data-value="154">154 MWh</td>
+              <td data-label="Carbon" data-value="155">155 g/kWh</td>
+              <td data-label="PUE" data-value="1.17">1.17</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-107.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-108.html">MG-108</a></th>
+              <td data-label="Region & Mix">IN-GNT-108 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="81">81 MW</td>
+              <td data-label="BESS" data-value="171">171 MWh</td>
+              <td data-label="Carbon" data-value="174">174 g/kWh</td>
+              <td data-label="PUE" data-value="1.06">1.06</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-108.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-109.html">MG-109</a></th>
+              <td data-label="Region & Mix">NO-OSL-109 Nordic Hydro Corridor Node (Hydro + Offshore Wind)</td>
+              <td data-label="Capacity" data-value="88">88 MW</td>
+              <td data-label="BESS" data-value="188">188 MWh</td>
+              <td data-label="Carbon" data-value="193">193 g/kWh</td>
+              <td data-label="PUE" data-value="1.09">1.09</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-109.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-110.html">MG-110</a></th>
+              <td data-label="Region & Mix">DE-FRA-110 Rhine-Main Solar Ring Node (Solar PV + Solid-State BESS)</td>
+              <td data-label="Capacity" data-value="95">95 MW</td>
+              <td data-label="BESS" data-value="205">205 MWh</td>
+              <td data-label="Carbon" data-value="212">212 g/kWh</td>
+              <td data-label="PUE" data-value="1.12">1.12</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-110.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-111.html">MG-111</a></th>
+              <td data-label="Region & Mix">US-AUS-111 ERCOT West Wind Basin Node (Utility Wind + Grid-Forming PCS)</td>
+              <td data-label="Capacity" data-value="102">102 MW</td>
+              <td data-label="BESS" data-value="222">222 MWh</td>
+              <td data-label="Carbon" data-value="21">21 g/kWh</td>
+              <td data-label="PUE" data-value="1.15">1.15</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-111.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-112.html">MG-112</a></th>
+              <td data-label="Region & Mix">US-SJC-112 Silicon Valley AI Microgrid Node (Rooftop PV + Fuel Cell + BESS)</td>
+              <td data-label="Capacity" data-value="109">109 MW</td>
+              <td data-label="BESS" data-value="239">239 MWh</td>
+              <td data-label="Carbon" data-value="40">40 g/kWh</td>
+              <td data-label="PUE" data-value="1.04">1.04</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-112.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-113.html">MG-113</a></th>
+              <td data-label="Region & Mix">JP-TYO-113 Tokyo Bay Coastal Twin Node (Offshore Wind + V2G Fleet)</td>
+              <td data-label="Capacity" data-value="116">116 MW</td>
+              <td data-label="BESS" data-value="256">256 MWh</td>
+              <td data-label="Carbon" data-value="59">59 g/kWh</td>
+              <td data-label="PUE" data-value="1.07">1.07</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-113.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-114.html">MG-114</a></th>
+              <td data-label="Region & Mix">AU-ADL-114 South Australia Virtual Plant Node (Solar + Synchronous Condenser)</td>
+              <td data-label="Capacity" data-value="123">123 MW</td>
+              <td data-label="BESS" data-value="273">273 MWh</td>
+              <td data-label="Carbon" data-value="78">78 g/kWh</td>
+              <td data-label="PUE" data-value="1.1">1.1</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-114.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-115.html">MG-115</a></th>
+              <td data-label="Region & Mix">CA-YUL-115 Quebec Clean Compute Hub Node (Run-of-River Hydro + Liquid Cooling)</td>
+              <td data-label="Capacity" data-value="130">130 MW</td>
+              <td data-label="BESS" data-value="290">290 MWh</td>
+              <td data-label="Carbon" data-value="97">97 g/kWh</td>
+              <td data-label="PUE" data-value="1.13">1.13</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-115.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-116.html">MG-116</a></th>
+              <td data-label="Region & Mix">SG-JUR-116 Jurong Island Hydrogen Port Node (Floating PV + PEM Electrolyzer)</td>
+              <td data-label="Capacity" data-value="137">137 MW</td>
+              <td data-label="BESS" data-value="307">307 MWh</td>
+              <td data-label="Carbon" data-value="116">116 g/kWh</td>
+              <td data-label="PUE" data-value="1.16">1.16</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-116.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-117.html">MG-117</a></th>
+              <td data-label="Region & Mix">AE-MAS-117 Masdar Desert Solar Oasis Node (Bifacial Solar + Thermal Storage)</td>
+              <td data-label="Capacity" data-value="144">144 MW</td>
+              <td data-label="BESS" data-value="324">324 MWh</td>
+              <td data-label="Carbon" data-value="135">135 g/kWh</td>
+              <td data-label="PUE" data-value="1.05">1.05</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-117.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-118.html">MG-118</a></th>
+              <td data-label="Region & Mix">BR-SP-118 Sao Paulo Bio-Grid Node Node (Hydro + Bagasse Cogeneration)</td>
+              <td data-label="Capacity" data-value="151">151 MW</td>
+              <td data-label="BESS" data-value="341">341 MWh</td>
+              <td data-label="Carbon" data-value="154">154 g/kWh</td>
+              <td data-label="PUE" data-value="1.08">1.08</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-118.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-119.html">MG-119</a></th>
+              <td data-label="Region & Mix">UK-EDI-119 North Sea Interconnector Node (Offshore HVDC + BESS)</td>
+              <td data-label="Capacity" data-value="158">158 MW</td>
+              <td data-label="BESS" data-value="358">358 MWh</td>
+              <td data-label="Carbon" data-value="173">173 g/kWh</td>
+              <td data-label="PUE" data-value="1.11">1.11</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-119.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-120.html">MG-120</a></th>
+              <td data-label="Region & Mix">IN-GNT-120 Gujarat Green Ammonia Hub Node (Hybrid Solar-Wind + H2)</td>
+              <td data-label="Capacity" data-value="25">25 MW</td>
+              <td data-label="BESS" data-value="50">50 MWh</td>
+              <td data-label="Carbon" data-value="192">192 g/kWh</td>
+              <td data-label="PUE" data-value="1.14">1.14</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Route"><a class="btn btn-primary btn-sm" href="pages/microgrids/mg-120.html">Open Twin</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>VeridianGrid OS v4.2</strong>
+        <p>Autonomous Clean-Energy Microgrids, Carbon-Aware Edge AI Orchestration &amp; Post-Quantum Telemetry.</p>
+      </div>
+      <div>
+        <strong>Energy &amp; Grid Modules</strong>
+        <ul class="footer-links">
+          <li><a href="grid-command.html">Autonomous Microgrid Command</a></li>
+          <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+          <li><a href="battery-storage.html">Solid-State BESS Optimizer</a></li>
+          <li><a href="hydrogen-ops.html">Green Hydrogen Electrolyzers</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Compute &amp; Security</strong>
+        <ul class="footer-links">
+          <li><a href="carbon-scheduler.html">Carbon-Aware AI Scheduler</a></li>
+          <li><a href="edge-ai-clusters.html">Edge AI Compute Directory</a></li>
+          <li><a href="quantum-security.html">ML-KEM / ML-DSA Telemetry</a></li>
+          <li><a href="api-playground.html">OpenADR &amp; IEC-61850 API</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Governance &amp; Ops</strong>
+        <ul class="footer-links">
+          <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD Audit</a></li>
+          <li><a href="hardware-catalog.html">Hardware &amp; DER Specs</a></li>
+          <li><a href="playbooks.html">Grid Resilience Playbooks</a></li>
+          <li><a href="settings.html">System Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="vg-search-dialog" class="vg-dialog" aria-labelledby="vg-search-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-search-title">Global Command &amp; Route Search</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-search-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="vg-search-input">Search microgrids, AI clusters, PQC protocols, hardware specs, or playbooks</label>
+        <input id="vg-search-input" type="search" placeholder="Type e.g. Nordic, ML-KEM, BESS, Cluster, Black-Start..." autofocus>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter search by domain">
+        <button class="filter-pill" type="button" data-search-cat="all" aria-pressed="true">All (454)</button>
+        <button class="filter-pill" type="button" data-search-cat="Hub" aria-pressed="false">Hubs</button>
+        <button class="filter-pill" type="button" data-search-cat="Microgrid" aria-pressed="false">Microgrids</button>
+        <button class="filter-pill" type="button" data-search-cat="Cluster" aria-pressed="false">AI Clusters</button>
+        <button class="filter-pill" type="button" data-search-cat="Protocol" aria-pressed="false">Protocols</button>
+        <button class="filter-pill" type="button" data-search-cat="Hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-pill" type="button" data-search-cat="Playbook" aria-pressed="false">Playbooks</button>
+      </div>
+      <p id="vg-search-count" class="kpi-label">454 routes indexed</p>
+      <ul id="vg-search-results" class="search-results-list"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" command="close" commandfor="vg-search-dialog">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="vg-detail-dialog" class="vg-dialog" aria-labelledby="vg-detail-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-detail-title">Telemetry Envelope Inspector</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-detail-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="vg-detail-meta" class="badge badge-info"></p>
+      <pre id="vg-detail-body"></pre>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" data-copy-target="vg-detail-body" data-copy-label="Telemetry JSON">Copy Payload</button>
+      <button class="btn btn-primary" type="button" command="close" commandfor="vg-detail-dialog">Acknowledge</button>
+    </div>
+  </dialog>
+
+  <script defer src="assets/js/data/search-index.js"></script>
+  <script defer src="assets/js/core/app-shell.js"></script>
+  <script defer src="assets/js/core/ui-primitives.js"></script>
+  <script defer src="assets/js/engines/simulators.js"></script>
+</body>
+</html>

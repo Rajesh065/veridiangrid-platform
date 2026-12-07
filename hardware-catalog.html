@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware &amp; DER Specification Catalog — VeridianGrid OS</title>
+  <meta name="description" content="Inspect efficiency curves, firmware attestations, and MTBF benchmarks across grid-forming inverters, solid-state racks, and PEM stacks.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+  <script>window.VG_BASE = "";</script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/dialogs.css">
+  <link rel="stylesheet" href="assets/css/tabs.css">
+  <link rel="stylesheet" href="assets/css/simulators.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-mark" aria-hidden="true">VG</span>
+        <span>VeridianGrid OS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Overview</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-grid-sub" popovertarget="nav-grid-sub">
+              <span>Grid &amp; Energy</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-grid-sub" class="dropdown-list">
+              <li><a href="grid-command.html">Microgrid Command (120)</a></li>
+              <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+              <li><a href="battery-storage.html">Solid-State BESS</a></li>
+              <li><a href="hydrogen-ops.html">Green Hydrogen Ops</a></li>
+              <li><a href="ev-v2g-fleet.html">EV V2G Fleet</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ai-sub" popovertarget="nav-ai-sub">
+              <span>AI &amp; Security</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ai-sub" class="dropdown-list">
+              <li><a href="carbon-scheduler.html">Carbon AI Scheduler</a></li>
+              <li><a href="edge-ai-clusters.html">Edge AI Clusters (80)</a></li>
+              <li><a href="quantum-security.html">Post-Quantum Security</a></li>
+              <li><a href="api-playground.html">Protocols &amp; API (100)</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ops-sub" popovertarget="nav-ops-sub">
+              <span>Operations</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ops-sub" class="dropdown-list">
+              <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD</a></li>
+              <li><a href="hardware-catalog.html" aria-current="page">Hardware Specs (80)</a></li>
+              <li><a href="playbooks.html">Resilience Playbooks (60)</a></li>
+              <li><a href="settings.html">Platform Preferences</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm" type="button" data-open-search aria-label="Search all 454 routes and modules">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="btn btn-sm theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="icon-dark" aria-hidden="true">&#9790;</span>
+          <span class="label-dark">Dark</span>
+          <span class="icon-light" aria-hidden="true">&#9788;</span>
+          <span class="label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="container page-shell">
+    <section class="hero-banner">
+      <div class="hero-eyebrow">80 Field-Attested Grid &amp; Compute Assets</div>
+      <h1>Hardware &amp; DER Specification Catalog</h1>
+      <p>Inspect efficiency curves, firmware attestations, and MTBF benchmarks across grid-forming inverters, solid-state racks, and PEM stacks.</p>
+    </section>
+    <section class="card">
+      <div class="table-toolbar">
+        <div class="field">
+          <label for="filter-tbl-all-hardware">Filter 80 Certified DER, BESS, Electrolyzer &amp; Edge Compute Hardware Specs</label>
+          <input id="filter-tbl-all-hardware" type="search" data-table-filter="tbl-all-hardware" placeholder="Filter by ID, region, protocol, or status...">
+        </div>
+        <button class="btn btn-sm" type="button" data-export-csv="tbl-all-hardware">Export CSV</button>
+      </div>
+      <p class="sr-only" role="status" data-table-status></p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-all-hardware">
+        <table id="tbl-all-hardware" class="data-table responsive-stack">
+          <caption id="cap-all-hardware">80 Certified DER, BESS, Electrolyzer &amp; Edge Compute Hardware Specs</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" commandfor="tbl-all-hardware" command="--sort" aria-description="Sortable"><span>Asset ID</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-hardware" command="--sort" aria-description="Sortable"><span>Model &amp; Name</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-hardware" command="--sort" aria-description="Sortable"><span>Category</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-hardware" command="--sort" aria-description="Sortable"><span>Rating</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-hardware" command="--sort" aria-description="Sortable"><span>Efficiency</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-hardware" command="--sort" aria-description="Sortable"><span>MTBF</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col">Spec Sheet</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-001.html">HW-001</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-201 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="1000">1000 kW</td>
+              <td data-label="Efficiency" data-value="96.5">96.5%</td>
+              <td data-label="MTBF" data-value="141250">141,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-001.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-002.html">HW-002</a></th>
+              <td data-label="Model & Name">VG-Solid-State-202 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="1500">1500 kW</td>
+              <td data-label="Efficiency" data-value="96.6">96.6%</td>
+              <td data-label="MTBF" data-value="142500">142,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-002.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-003.html">HW-003</a></th>
+              <td data-label="Model & Name">VG-PEM-203 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="2000">2000 kW</td>
+              <td data-label="Efficiency" data-value="96.7">96.7%</td>
+              <td data-label="MTBF" data-value="143750">143,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-003.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-004.html">HW-004</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-204 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="2500">2500 kW</td>
+              <td data-label="Efficiency" data-value="96.8">96.8%</td>
+              <td data-label="MTBF" data-value="145000">145,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-004.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-005.html">HW-005</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-205 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="3000">3000 kW</td>
+              <td data-label="Efficiency" data-value="96.9">96.9%</td>
+              <td data-label="MTBF" data-value="146250">146,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-005.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-006.html">HW-006</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-206 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="3500">3500 kW</td>
+              <td data-label="Efficiency" data-value="97.0">97.0%</td>
+              <td data-label="MTBF" data-value="147500">147,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-006.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-007.html">HW-007</a></th>
+              <td data-label="Model & Name">VG-Solid-State-207 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="4000">4000 kW</td>
+              <td data-label="Efficiency" data-value="97.1">97.1%</td>
+              <td data-label="MTBF" data-value="148750">148,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-007.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-008.html">HW-008</a></th>
+              <td data-label="Model & Name">VG-PEM-208 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="4500">4500 kW</td>
+              <td data-label="Efficiency" data-value="97.2">97.2%</td>
+              <td data-label="MTBF" data-value="150000">150,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-008.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-009.html">HW-009</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-209 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="5000">5000 kW</td>
+              <td data-label="Efficiency" data-value="97.3">97.3%</td>
+              <td data-label="MTBF" data-value="151250">151,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-009.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-010.html">HW-010</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-210 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="5500">5500 kW</td>
+              <td data-label="Efficiency" data-value="97.4">97.4%</td>
+              <td data-label="MTBF" data-value="152500">152,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-010.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-011.html">HW-011</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-211 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="6000">6000 kW</td>
+              <td data-label="Efficiency" data-value="97.5">97.5%</td>
+              <td data-label="MTBF" data-value="153750">153,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-011.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-012.html">HW-012</a></th>
+              <td data-label="Model & Name">VG-Solid-State-212 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="500">500 kW</td>
+              <td data-label="Efficiency" data-value="97.6">97.6%</td>
+              <td data-label="MTBF" data-value="155000">155,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-012.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-013.html">HW-013</a></th>
+              <td data-label="Model & Name">VG-PEM-213 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="1000">1000 kW</td>
+              <td data-label="Efficiency" data-value="97.7">97.7%</td>
+              <td data-label="MTBF" data-value="156250">156,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-013.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-014.html">HW-014</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-214 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="1500">1500 kW</td>
+              <td data-label="Efficiency" data-value="97.8">97.8%</td>
+              <td data-label="MTBF" data-value="157500">157,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-014.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-015.html">HW-015</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-215 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="2000">2000 kW</td>
+              <td data-label="Efficiency" data-value="97.9">97.9%</td>
+              <td data-label="MTBF" data-value="158750">158,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-015.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-016.html">HW-016</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-216 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="2500">2500 kW</td>
+              <td data-label="Efficiency" data-value="98.0">98.0%</td>
+              <td data-label="MTBF" data-value="160000">160,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-016.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-017.html">HW-017</a></th>
+              <td data-label="Model & Name">VG-Solid-State-217 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="3000">3000 kW</td>
+              <td data-label="Efficiency" data-value="98.1">98.1%</td>
+              <td data-label="MTBF" data-value="161250">161,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-017.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-018.html">HW-018</a></th>
+              <td data-label="Model & Name">VG-PEM-218 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="3500">3500 kW</td>
+              <td data-label="Efficiency" data-value="98.2">98.2%</td>
+              <td data-label="MTBF" data-value="162500">162,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-018.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-019.html">HW-019</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-219 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="4000">4000 kW</td>
+              <td data-label="Efficiency" data-value="98.3">98.3%</td>
+              <td data-label="MTBF" data-value="163750">163,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-019.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-020.html">HW-020</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-220 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="4500">4500 kW</td>
+              <td data-label="Efficiency" data-value="98.4">98.4%</td>
+              <td data-label="MTBF" data-value="165000">165,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-020.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-021.html">HW-021</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-221 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="5000">5000 kW</td>
+              <td data-label="Efficiency" data-value="98.5">98.5%</td>
+              <td data-label="MTBF" data-value="166250">166,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-021.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-022.html">HW-022</a></th>
+              <td data-label="Model & Name">VG-Solid-State-222 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="5500">5500 kW</td>
+              <td data-label="Efficiency" data-value="98.6">98.6%</td>
+              <td data-label="MTBF" data-value="167500">167,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-022.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-023.html">HW-023</a></th>
+              <td data-label="Model & Name">VG-PEM-223 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="6000">6000 kW</td>
+              <td data-label="Efficiency" data-value="98.7">98.7%</td>
+              <td data-label="MTBF" data-value="168750">168,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-023.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-024.html">HW-024</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-224 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="500">500 kW</td>
+              <td data-label="Efficiency" data-value="98.8">98.8%</td>
+              <td data-label="MTBF" data-value="170000">170,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-024.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-025.html">HW-025</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-225 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="1000">1000 kW</td>
+              <td data-label="Efficiency" data-value="98.9">98.9%</td>
+              <td data-label="MTBF" data-value="171250">171,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-025.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-026.html">HW-026</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-226 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="1500">1500 kW</td>
+              <td data-label="Efficiency" data-value="99.0">99.0%</td>
+              <td data-label="MTBF" data-value="172500">172,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-026.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-027.html">HW-027</a></th>
+              <td data-label="Model & Name">VG-Solid-State-227 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="2000">2000 kW</td>
+              <td data-label="Efficiency" data-value="99.1">99.1%</td>
+              <td data-label="MTBF" data-value="173750">173,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-027.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-028.html">HW-028</a></th>
+              <td data-label="Model & Name">VG-PEM-228 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="2500">2500 kW</td>
+              <td data-label="Efficiency" data-value="96.4">96.4%</td>
+              <td data-label="MTBF" data-value="175000">175,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-028.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-029.html">HW-029</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-229 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="3000">3000 kW</td>
+              <td data-label="Efficiency" data-value="96.5">96.5%</td>
+              <td data-label="MTBF" data-value="176250">176,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-029.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-030.html">HW-030</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-230 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="3500">3500 kW</td>
+              <td data-label="Efficiency" data-value="96.6">96.6%</td>
+              <td data-label="MTBF" data-value="177500">177,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-030.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-031.html">HW-031</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-231 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="4000">4000 kW</td>
+              <td data-label="Efficiency" data-value="96.7">96.7%</td>
+              <td data-label="MTBF" data-value="178750">178,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-031.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-032.html">HW-032</a></th>
+              <td data-label="Model & Name">VG-Solid-State-232 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="4500">4500 kW</td>
+              <td data-label="Efficiency" data-value="96.8">96.8%</td>
+              <td data-label="MTBF" data-value="180000">180,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-032.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-033.html">HW-033</a></th>
+              <td data-label="Model & Name">VG-PEM-233 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="5000">5000 kW</td>
+              <td data-label="Efficiency" data-value="96.9">96.9%</td>
+              <td data-label="MTBF" data-value="181250">181,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-033.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-034.html">HW-034</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-234 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="5500">5500 kW</td>
+              <td data-label="Efficiency" data-value="97.0">97.0%</td>
+              <td data-label="MTBF" data-value="182500">182,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-034.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-035.html">HW-035</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-235 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="6000">6000 kW</td>
+              <td data-label="Efficiency" data-value="97.1">97.1%</td>
+              <td data-label="MTBF" data-value="183750">183,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-035.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-036.html">HW-036</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-236 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="500">500 kW</td>
+              <td data-label="Efficiency" data-value="97.2">97.2%</td>
+              <td data-label="MTBF" data-value="185000">185,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-036.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-037.html">HW-037</a></th>
+              <td data-label="Model & Name">VG-Solid-State-237 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="1000">1000 kW</td>
+              <td data-label="Efficiency" data-value="97.3">97.3%</td>
+              <td data-label="MTBF" data-value="186250">186,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-037.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-038.html">HW-038</a></th>
+              <td data-label="Model & Name">VG-PEM-238 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="1500">1500 kW</td>
+              <td data-label="Efficiency" data-value="97.4">97.4%</td>
+              <td data-label="MTBF" data-value="187500">187,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-038.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-039.html">HW-039</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-239 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="2000">2000 kW</td>
+              <td data-label="Efficiency" data-value="97.5">97.5%</td>
+              <td data-label="MTBF" data-value="188750">188,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-039.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-040.html">HW-040</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-240 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="2500">2500 kW</td>
+              <td data-label="Efficiency" data-value="97.6">97.6%</td>
+              <td data-label="MTBF" data-value="190000">190,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-040.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-041.html">HW-041</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-241 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="3000">3000 kW</td>
+              <td data-label="Efficiency" data-value="97.7">97.7%</td>
+              <td data-label="MTBF" data-value="191250">191,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-041.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-042.html">HW-042</a></th>
+              <td data-label="Model & Name">VG-Solid-State-242 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="3500">3500 kW</td>
+              <td data-label="Efficiency" data-value="97.8">97.8%</td>
+              <td data-label="MTBF" data-value="192500">192,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-042.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-043.html">HW-043</a></th>
+              <td data-label="Model & Name">VG-PEM-243 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="4000">4000 kW</td>
+              <td data-label="Efficiency" data-value="97.9">97.9%</td>
+              <td data-label="MTBF" data-value="193750">193,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-043.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-044.html">HW-044</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-244 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="4500">4500 kW</td>
+              <td data-label="Efficiency" data-value="98.0">98.0%</td>
+              <td data-label="MTBF" data-value="195000">195,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-044.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-045.html">HW-045</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-245 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="5000">5000 kW</td>
+              <td data-label="Efficiency" data-value="98.1">98.1%</td>
+              <td data-label="MTBF" data-value="196250">196,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-045.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-046.html">HW-046</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-246 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="5500">5500 kW</td>
+              <td data-label="Efficiency" data-value="98.2">98.2%</td>
+              <td data-label="MTBF" data-value="197500">197,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-046.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-047.html">HW-047</a></th>
+              <td data-label="Model & Name">VG-Solid-State-247 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="6000">6000 kW</td>
+              <td data-label="Efficiency" data-value="98.3">98.3%</td>
+              <td data-label="MTBF" data-value="198750">198,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-047.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-048.html">HW-048</a></th>
+              <td data-label="Model & Name">VG-PEM-248 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="500">500 kW</td>
+              <td data-label="Efficiency" data-value="98.4">98.4%</td>
+              <td data-label="MTBF" data-value="200000">200,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-048.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-049.html">HW-049</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-249 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="1000">1000 kW</td>
+              <td data-label="Efficiency" data-value="98.5">98.5%</td>
+              <td data-label="MTBF" data-value="201250">201,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-049.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-050.html">HW-050</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-250 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="1500">1500 kW</td>
+              <td data-label="Efficiency" data-value="98.6">98.6%</td>
+              <td data-label="MTBF" data-value="202500">202,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-050.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-051.html">HW-051</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-251 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="2000">2000 kW</td>
+              <td data-label="Efficiency" data-value="98.7">98.7%</td>
+              <td data-label="MTBF" data-value="203750">203,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-051.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-052.html">HW-052</a></th>
+              <td data-label="Model & Name">VG-Solid-State-252 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="2500">2500 kW</td>
+              <td data-label="Efficiency" data-value="98.8">98.8%</td>
+              <td data-label="MTBF" data-value="205000">205,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-052.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-053.html">HW-053</a></th>
+              <td data-label="Model & Name">VG-PEM-253 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="3000">3000 kW</td>
+              <td data-label="Efficiency" data-value="98.9">98.9%</td>
+              <td data-label="MTBF" data-value="206250">206,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-053.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-054.html">HW-054</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-254 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="3500">3500 kW</td>
+              <td data-label="Efficiency" data-value="99.0">99.0%</td>
+              <td data-label="MTBF" data-value="207500">207,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-054.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-055.html">HW-055</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-255 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="4000">4000 kW</td>
+              <td data-label="Efficiency" data-value="99.1">99.1%</td>
+              <td data-label="MTBF" data-value="208750">208,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-055.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-056.html">HW-056</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-256 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="4500">4500 kW</td>
+              <td data-label="Efficiency" data-value="96.4">96.4%</td>
+              <td data-label="MTBF" data-value="210000">210,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-056.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-057.html">HW-057</a></th>
+              <td data-label="Model & Name">VG-Solid-State-257 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="5000">5000 kW</td>
+              <td data-label="Efficiency" data-value="96.5">96.5%</td>
+              <td data-label="MTBF" data-value="211250">211,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-057.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-058.html">HW-058</a></th>
+              <td data-label="Model & Name">VG-PEM-258 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="5500">5500 kW</td>
+              <td data-label="Efficiency" data-value="96.6">96.6%</td>
+              <td data-label="MTBF" data-value="212500">212,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-058.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-059.html">HW-059</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-259 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="6000">6000 kW</td>
+              <td data-label="Efficiency" data-value="96.7">96.7%</td>
+              <td data-label="MTBF" data-value="213750">213,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-059.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-060.html">HW-060</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-260 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="500">500 kW</td>
+              <td data-label="Efficiency" data-value="96.8">96.8%</td>
+              <td data-label="MTBF" data-value="215000">215,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-060.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-061.html">HW-061</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-261 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="1000">1000 kW</td>
+              <td data-label="Efficiency" data-value="96.9">96.9%</td>
+              <td data-label="MTBF" data-value="216250">216,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-061.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-062.html">HW-062</a></th>
+              <td data-label="Model & Name">VG-Solid-State-262 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="1500">1500 kW</td>
+              <td data-label="Efficiency" data-value="97.0">97.0%</td>
+              <td data-label="MTBF" data-value="217500">217,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-062.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-063.html">HW-063</a></th>
+              <td data-label="Model & Name">VG-PEM-263 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="2000">2000 kW</td>
+              <td data-label="Efficiency" data-value="97.1">97.1%</td>
+              <td data-label="MTBF" data-value="218750">218,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-063.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-064.html">HW-064</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-264 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="2500">2500 kW</td>
+              <td data-label="Efficiency" data-value="97.2">97.2%</td>
+              <td data-label="MTBF" data-value="220000">220,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-064.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-065.html">HW-065</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-265 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="3000">3000 kW</td>
+              <td data-label="Efficiency" data-value="97.3">97.3%</td>
+              <td data-label="MTBF" data-value="221250">221,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-065.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-066.html">HW-066</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-266 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="3500">3500 kW</td>
+              <td data-label="Efficiency" data-value="97.4">97.4%</td>
+              <td data-label="MTBF" data-value="222500">222,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-066.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-067.html">HW-067</a></th>
+              <td data-label="Model & Name">VG-Solid-State-267 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="4000">4000 kW</td>
+              <td data-label="Efficiency" data-value="97.5">97.5%</td>
+              <td data-label="MTBF" data-value="223750">223,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-067.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-068.html">HW-068</a></th>
+              <td data-label="Model & Name">VG-PEM-268 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="4500">4500 kW</td>
+              <td data-label="Efficiency" data-value="97.6">97.6%</td>
+              <td data-label="MTBF" data-value="225000">225,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-068.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-069.html">HW-069</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-269 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="5000">5000 kW</td>
+              <td data-label="Efficiency" data-value="97.7">97.7%</td>
+              <td data-label="MTBF" data-value="226250">226,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-069.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-070.html">HW-070</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-270 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="5500">5500 kW</td>
+              <td data-label="Efficiency" data-value="97.8">97.8%</td>
+              <td data-label="MTBF" data-value="227500">227,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-070.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-071.html">HW-071</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-271 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="6000">6000 kW</td>
+              <td data-label="Efficiency" data-value="97.9">97.9%</td>
+              <td data-label="MTBF" data-value="228750">228,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-071.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-072.html">HW-072</a></th>
+              <td data-label="Model & Name">VG-Solid-State-272 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="500">500 kW</td>
+              <td data-label="Efficiency" data-value="98.0">98.0%</td>
+              <td data-label="MTBF" data-value="230000">230,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-072.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-073.html">HW-073</a></th>
+              <td data-label="Model & Name">VG-PEM-273 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="1000">1000 kW</td>
+              <td data-label="Efficiency" data-value="98.1">98.1%</td>
+              <td data-label="MTBF" data-value="231250">231,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-073.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-074.html">HW-074</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-274 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="1500">1500 kW</td>
+              <td data-label="Efficiency" data-value="98.2">98.2%</td>
+              <td data-label="MTBF" data-value="232500">232,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-074.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-075.html">HW-075</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-275 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="2000">2000 kW</td>
+              <td data-label="Efficiency" data-value="98.3">98.3%</td>
+              <td data-label="MTBF" data-value="233750">233,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-075.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-076.html">HW-076</a></th>
+              <td data-label="Model & Name">VG-Grid-Forming-276 (Grid-Forming SiC Inverter)</td>
+              <td data-label="Category">Grid-Forming SiC Inverter</td>
+              <td data-label="Rating" data-value="2500">2500 kW</td>
+              <td data-label="Efficiency" data-value="98.4">98.4%</td>
+              <td data-label="MTBF" data-value="235000">235,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-076.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-077.html">HW-077</a></th>
+              <td data-label="Model & Name">VG-Solid-State-277 (Solid-State BESS Rack)</td>
+              <td data-label="Category">Solid-State BESS Rack</td>
+              <td data-label="Rating" data-value="3000">3000 kW</td>
+              <td data-label="Efficiency" data-value="98.5">98.5%</td>
+              <td data-label="MTBF" data-value="236250">236,250 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-077.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-078.html">HW-078</a></th>
+              <td data-label="Model & Name">VG-PEM-278 (PEM Green H2 Stack)</td>
+              <td data-label="Category">PEM Green H2 Stack</td>
+              <td data-label="Rating" data-value="3500">3500 kW</td>
+              <td data-label="Efficiency" data-value="98.6">98.6%</td>
+              <td data-label="MTBF" data-value="237500">237,500 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-078.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-079.html">HW-079</a></th>
+              <td data-label="Model & Name">VG-Liquid-Cooled-279 (Liquid-Cooled Edge Rack)</td>
+              <td data-label="Category">Liquid-Cooled Edge Rack</td>
+              <td data-label="Rating" data-value="4000">4000 kW</td>
+              <td data-label="Efficiency" data-value="98.7">98.7%</td>
+              <td data-label="MTBF" data-value="238750">238,750 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-079.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/hardware/hw-080.html">HW-080</a></th>
+              <td data-label="Model & Name">VG-Post-Quantum-280 (Post-Quantum Grid HSM)</td>
+              <td data-label="Category">Post-Quantum Grid HSM</td>
+              <td data-label="Rating" data-value="4500">4500 kW</td>
+              <td data-label="Efficiency" data-value="98.8">98.8%</td>
+              <td data-label="MTBF" data-value="240000">240,000 hrs</td>
+              <td data-label="Spec Sheet"><a class="btn btn-primary btn-sm" href="pages/hardware/hw-080.html">Open Spec</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>VeridianGrid OS v4.2</strong>
+        <p>Autonomous Clean-Energy Microgrids, Carbon-Aware Edge AI Orchestration &amp; Post-Quantum Telemetry.</p>
+      </div>
+      <div>
+        <strong>Energy &amp; Grid Modules</strong>
+        <ul class="footer-links">
+          <li><a href="grid-command.html">Autonomous Microgrid Command</a></li>
+          <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+          <li><a href="battery-storage.html">Solid-State BESS Optimizer</a></li>
+          <li><a href="hydrogen-ops.html">Green Hydrogen Electrolyzers</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Compute &amp; Security</strong>
+        <ul class="footer-links">
+          <li><a href="carbon-scheduler.html">Carbon-Aware AI Scheduler</a></li>
+          <li><a href="edge-ai-clusters.html">Edge AI Compute Directory</a></li>
+          <li><a href="quantum-security.html">ML-KEM / ML-DSA Telemetry</a></li>
+          <li><a href="api-playground.html">OpenADR &amp; IEC-61850 API</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Governance &amp; Ops</strong>
+        <ul class="footer-links">
+          <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD Audit</a></li>
+          <li><a href="hardware-catalog.html">Hardware &amp; DER Specs</a></li>
+          <li><a href="playbooks.html">Grid Resilience Playbooks</a></li>
+          <li><a href="settings.html">System Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="vg-search-dialog" class="vg-dialog" aria-labelledby="vg-search-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-search-title">Global Command &amp; Route Search</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-search-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="vg-search-input">Search microgrids, AI clusters, PQC protocols, hardware specs, or playbooks</label>
+        <input id="vg-search-input" type="search" placeholder="Type e.g. Nordic, ML-KEM, BESS, Cluster, Black-Start..." autofocus>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter search by domain">
+        <button class="filter-pill" type="button" data-search-cat="all" aria-pressed="true">All (454)</button>
+        <button class="filter-pill" type="button" data-search-cat="Hub" aria-pressed="false">Hubs</button>
+        <button class="filter-pill" type="button" data-search-cat="Microgrid" aria-pressed="false">Microgrids</button>
+        <button class="filter-pill" type="button" data-search-cat="Cluster" aria-pressed="false">AI Clusters</button>
+        <button class="filter-pill" type="button" data-search-cat="Protocol" aria-pressed="false">Protocols</button>
+        <button class="filter-pill" type="button" data-search-cat="Hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-pill" type="button" data-search-cat="Playbook" aria-pressed="false">Playbooks</button>
+      </div>
+      <p id="vg-search-count" class="kpi-label">454 routes indexed</p>
+      <ul id="vg-search-results" class="search-results-list"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" command="close" commandfor="vg-search-dialog">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="vg-detail-dialog" class="vg-dialog" aria-labelledby="vg-detail-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-detail-title">Telemetry Envelope Inspector</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-detail-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="vg-detail-meta" class="badge badge-info"></p>
+      <pre id="vg-detail-body"></pre>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" data-copy-target="vg-detail-body" data-copy-label="Telemetry JSON">Copy Payload</button>
+      <button class="btn btn-primary" type="button" command="close" commandfor="vg-detail-dialog">Acknowledge</button>
+    </div>
+  </dialog>
+
+  <script defer src="assets/js/data/search-index.js"></script>
+  <script defer src="assets/js/core/app-shell.js"></script>
+  <script defer src="assets/js/core/ui-primitives.js"></script>
+  <script defer src="assets/js/engines/simulators.js"></script>
+</body>
+</html>

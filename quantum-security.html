@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-Quantum Grid Telemetry Security — VeridianGrid OS</title>
+  <meta name="description" content="Protect critical substation SCADA, DER dispatch, and EV V2G telemetry against harvest-now-decrypt-later quantum threats.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+  <script>window.VG_BASE = "";</script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/dialogs.css">
+  <link rel="stylesheet" href="assets/css/tabs.css">
+  <link rel="stylesheet" href="assets/css/simulators.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-mark" aria-hidden="true">VG</span>
+        <span>VeridianGrid OS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Overview</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-grid-sub" popovertarget="nav-grid-sub">
+              <span>Grid &amp; Energy</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-grid-sub" class="dropdown-list">
+              <li><a href="grid-command.html">Microgrid Command (120)</a></li>
+              <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+              <li><a href="battery-storage.html">Solid-State BESS</a></li>
+              <li><a href="hydrogen-ops.html">Green Hydrogen Ops</a></li>
+              <li><a href="ev-v2g-fleet.html">EV V2G Fleet</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ai-sub" popovertarget="nav-ai-sub">
+              <span>AI &amp; Security</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ai-sub" class="dropdown-list">
+              <li><a href="carbon-scheduler.html">Carbon AI Scheduler</a></li>
+              <li><a href="edge-ai-clusters.html">Edge AI Clusters (80)</a></li>
+              <li><a href="quantum-security.html" aria-current="page">Post-Quantum Security</a></li>
+              <li><a href="api-playground.html">Protocols &amp; API (100)</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ops-sub" popovertarget="nav-ops-sub">
+              <span>Operations</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ops-sub" class="dropdown-list">
+              <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD</a></li>
+              <li><a href="hardware-catalog.html">Hardware Specs (80)</a></li>
+              <li><a href="playbooks.html">Resilience Playbooks (60)</a></li>
+              <li><a href="settings.html">Platform Preferences</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm" type="button" data-open-search aria-label="Search all 454 routes and modules">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="btn btn-sm theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="icon-dark" aria-hidden="true">&#9790;</span>
+          <span class="label-dark">Dark</span>
+          <span class="icon-light" aria-hidden="true">&#9788;</span>
+          <span class="label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="container page-shell">
+    <section class="hero-banner">
+      <div class="hero-eyebrow">NIST ML-KEM &amp; ML-DSA Zero-Trust Control Plane</div>
+      <h1>Post-Quantum Grid Telemetry Security</h1>
+      <p>Protect critical substation SCADA, DER dispatch, and EV V2G telemetry against harvest-now-decrypt-later quantum threats.</p>
+    </section>
+    <section class="card" id="sim-pqc">
+      <div class="card-header">
+        <div>
+          <h2>Interactive Post-Quantum Telemetry Frame Signer &amp; Verifier</h2>
+          <p>Sign substation telemetry packets with ML-DSA-87 / ML-KEM-1024 integrity envelopes and test tamper detection live.</p>
+        </div>
+        <span id="pqc-verify-status" class="badge badge-ok">READY</span>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="pqc-alg">PQC Cryptographic Suite</label>
+          <select id="pqc-alg">
+            <option value="ML-DSA-87 + ML-KEM-1024">ML-DSA-87 + ML-KEM-1024 (NIST Level 5)</option>
+            <option value="ML-DSA-65 + ML-KEM-768">ML-DSA-65 + ML-KEM-768 (NIST Level 3)</option>
+            <option value="SLH-DSA-SHA2-256f">SLH-DSA-SHA2-256f (Stateless Hash)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pqc-payload">Telemetry Frame JSON Payload</label>
+          <input id="pqc-payload" type="text" value='{"node":"NO-OSL-001","hz":50.004,"bess_soc":81.2,"mw":64.5}'>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" type="button" id="pqc-sign-btn">Sign Telemetry Frame</button>
+        <button class="btn" type="button" id="pqc-verify-btn">Verify Signature</button>
+        <button class="btn btn-danger" type="button" id="pqc-tamper-btn">Simulate Packet Tamper</button>
+      </div>
+      <div>
+        <span class="kpi-label">Generated Post-Quantum Envelope Digest</span>
+        <pre id="pqc-digest-out">Awaiting signature...</pre>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>VeridianGrid OS v4.2</strong>
+        <p>Autonomous Clean-Energy Microgrids, Carbon-Aware Edge AI Orchestration &amp; Post-Quantum Telemetry.</p>
+      </div>
+      <div>
+        <strong>Energy &amp; Grid Modules</strong>
+        <ul class="footer-links">
+          <li><a href="grid-command.html">Autonomous Microgrid Command</a></li>
+          <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+          <li><a href="battery-storage.html">Solid-State BESS Optimizer</a></li>
+          <li><a href="hydrogen-ops.html">Green Hydrogen Electrolyzers</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Compute &amp; Security</strong>
+        <ul class="footer-links">
+          <li><a href="carbon-scheduler.html">Carbon-Aware AI Scheduler</a></li>
+          <li><a href="edge-ai-clusters.html">Edge AI Compute Directory</a></li>
+          <li><a href="quantum-security.html">ML-KEM / ML-DSA Telemetry</a></li>
+          <li><a href="api-playground.html">OpenADR &amp; IEC-61850 API</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Governance &amp; Ops</strong>
+        <ul class="footer-links">
+          <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD Audit</a></li>
+          <li><a href="hardware-catalog.html">Hardware &amp; DER Specs</a></li>
+          <li><a href="playbooks.html">Grid Resilience Playbooks</a></li>
+          <li><a href="settings.html">System Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="vg-search-dialog" class="vg-dialog" aria-labelledby="vg-search-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-search-title">Global Command &amp; Route Search</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-search-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="vg-search-input">Search microgrids, AI clusters, PQC protocols, hardware specs, or playbooks</label>
+        <input id="vg-search-input" type="search" placeholder="Type e.g. Nordic, ML-KEM, BESS, Cluster, Black-Start..." autofocus>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter search by domain">
+        <button class="filter-pill" type="button" data-search-cat="all" aria-pressed="true">All (454)</button>
+        <button class="filter-pill" type="button" data-search-cat="Hub" aria-pressed="false">Hubs</button>
+        <button class="filter-pill" type="button" data-search-cat="Microgrid" aria-pressed="false">Microgrids</button>
+        <button class="filter-pill" type="button" data-search-cat="Cluster" aria-pressed="false">AI Clusters</button>
+        <button class="filter-pill" type="button" data-search-cat="Protocol" aria-pressed="false">Protocols</button>
+        <button class="filter-pill" type="button" data-search-cat="Hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-pill" type="button" data-search-cat="Playbook" aria-pressed="false">Playbooks</button>
+      </div>
+      <p id="vg-search-count" class="kpi-label">454 routes indexed</p>
+      <ul id="vg-search-results" class="search-results-list"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" command="close" commandfor="vg-search-dialog">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="vg-detail-dialog" class="vg-dialog" aria-labelledby="vg-detail-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-detail-title">Telemetry Envelope Inspector</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-detail-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="vg-detail-meta" class="badge badge-info"></p>
+      <pre id="vg-detail-body"></pre>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" data-copy-target="vg-detail-body" data-copy-label="Telemetry JSON">Copy Payload</button>
+      <button class="btn btn-primary" type="button" command="close" commandfor="vg-detail-dialog">Acknowledge</button>
+    </div>
+  </dialog>
+
+  <script defer src="assets/js/data/search-index.js"></script>
+  <script defer src="assets/js/core/app-shell.js"></script>
+  <script defer src="assets/js/core/ui-primitives.js"></script>
+  <script defer src="assets/js/engines/simulators.js"></script>
+</body>
+</html>

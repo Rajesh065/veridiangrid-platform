@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protocol &amp; API Playground — VeridianGrid OS</title>
+  <meta name="description" content="Test real-time telemetry schemas and browse 100 endpoint reference pages for IEC-61850, IEEE-2030.5, OpenADR 3.0, and OCPP 2.1.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+  <script>window.VG_BASE = "";</script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/dialogs.css">
+  <link rel="stylesheet" href="assets/css/tabs.css">
+  <link rel="stylesheet" href="assets/css/simulators.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-mark" aria-hidden="true">VG</span>
+        <span>VeridianGrid OS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Overview</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-grid-sub" popovertarget="nav-grid-sub">
+              <span>Grid &amp; Energy</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-grid-sub" class="dropdown-list">
+              <li><a href="grid-command.html">Microgrid Command (120)</a></li>
+              <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+              <li><a href="battery-storage.html">Solid-State BESS</a></li>
+              <li><a href="hydrogen-ops.html">Green Hydrogen Ops</a></li>
+              <li><a href="ev-v2g-fleet.html">EV V2G Fleet</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ai-sub" popovertarget="nav-ai-sub">
+              <span>AI &amp; Security</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ai-sub" class="dropdown-list">
+              <li><a href="carbon-scheduler.html">Carbon AI Scheduler</a></li>
+              <li><a href="edge-ai-clusters.html">Edge AI Clusters (80)</a></li>
+              <li><a href="quantum-security.html">Post-Quantum Security</a></li>
+              <li><a href="api-playground.html" aria-current="page">Protocols &amp; API (100)</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ops-sub" popovertarget="nav-ops-sub">
+              <span>Operations</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ops-sub" class="dropdown-list">
+              <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD</a></li>
+              <li><a href="hardware-catalog.html">Hardware Specs (80)</a></li>
+              <li><a href="playbooks.html">Resilience Playbooks (60)</a></li>
+              <li><a href="settings.html">Platform Preferences</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm" type="button" data-open-search aria-label="Search all 454 routes and modules">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="btn btn-sm theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="icon-dark" aria-hidden="true">&#9790;</span>
+          <span class="label-dark">Dark</span>
+          <span class="icon-light" aria-hidden="true">&#9788;</span>
+          <span class="label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="container page-shell">
+    <section class="hero-banner">
+      <div class="hero-eyebrow">100 Post-Quantum &amp; Energy Protocol Specs</div>
+      <h1>Protocol &amp; API Playground</h1>
+      <p>Test real-time telemetry schemas and browse 100 endpoint reference pages for IEC-61850, IEEE-2030.5, OpenADR 3.0, and OCPP 2.1.</p>
+    </section>
+    <section class="card" id="sim-api">
+      <div class="card-header">
+        <div>
+          <h2>Interactive Protocol &amp; Telemetry API Explorer</h2>
+          <p>Execute live deterministic queries across OpenADR 3.0, IEC-61850, IEEE-2030.5, OCPP 2.1, and PQC endpoints.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="api-run-btn">Execute Query</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="api-endpoint-select">Endpoint Route</label>
+          <select id="api-endpoint-select">
+            <option value="/v3/microgrids/telemetry">/v3/microgrids/telemetry</option>
+            <option value="/v3/carbon-scheduler/windows">/v3/carbon-scheduler/windows</option>
+            <option value="/v3/pqc/attestation">/v3/pqc/attestation</option>
+            <option value="/v3/v2g/ocpp-dispatch">/v3/v2g/ocpp-dispatch</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="api-region-param">Target Node ID</label>
+          <input id="api-region-param" type="text" value="NO-OSL-001">
+        </div>
+      </div>
+      <pre id="api-response-pre">Running initial query...</pre>
+      <div class="form-grid">
+        <div class="field">
+          <label for="api-shard-select">Inspect Historical Telemetry Data Shard (40 Shards &bull; 24,000 Records)</label>
+          <select id="api-shard-select">
+            <option value="microgrid-shard-01.js|VG_MICROGRID_TELEMETRY_01">microgrid-shard-01.js (600 records)</option>
+            <option value="cluster-shard-01.js|VG_AI_CLUSTER_SCHEDULES_01">cluster-shard-01.js (600 records)</option>
+            <option value="protocol-shard-01.js|VG_PQC_PROTOCOL_VECTORS_01">protocol-shard-01.js (600 records)</option>
+            <option value="hardware-shard-01.js|VG_DER_HARDWARE_CURVES_01">hardware-shard-01.js (600 records)</option>
+            <option value="telemetry-shard-01.js|VG_GRID_HISTORICAL_WINDOWS_01">telemetry-shard-01.js (600 records)</option>
+          </select>
+        </div>
+        <div class="field" style="align-self:end;">
+          <button class="btn" type="button" id="api-load-shard-btn">Load &amp; Inspect Telemetry Shard</button>
+        </div>
+      </div>
+      <pre id="api-shard-out">Select a shard and click Load &amp; Inspect Telemetry Shard.</pre>
+    </section>
+    <section class="card">
+      <div class="table-toolbar">
+        <div class="field">
+          <label for="filter-tbl-all-protocols">Filter 100 Energy Telemetry &amp; Post-Quantum Protocol Specifications</label>
+          <input id="filter-tbl-all-protocols" type="search" data-table-filter="tbl-all-protocols" placeholder="Filter by ID, region, protocol, or status...">
+        </div>
+        <button class="btn btn-sm" type="button" data-export-csv="tbl-all-protocols">Export CSV</button>
+      </div>
+      <p class="sr-only" role="status" data-table-status></p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-all-protocols">
+        <table id="tbl-all-protocols" class="data-table responsive-stack">
+          <caption id="cap-all-protocols">100 Energy Telemetry &amp; Post-Quantum Protocol Specifications</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" commandfor="tbl-all-protocols" command="--sort" aria-description="Sortable"><span>Spec ID</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-protocols" command="--sort" aria-description="Sortable"><span>Protocol Name</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-protocols" command="--sort" aria-description="Sortable"><span>Family</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-protocols" command="--sort" aria-description="Sortable"><span>Latency</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-protocols" command="--sort" aria-description="Sortable"><span>Cipher Suite</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col">Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-001.html">PR-001</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.1</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="1.55">1.55 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-001.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-002.html">PR-002</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.2</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="1.9">1.9 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-002.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-003.html">PR-003</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.3</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="2.25">2.25 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-003.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-004.html">PR-004</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.4</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="2.6">2.6 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-004.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-005.html">PR-005</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.5</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="2.95">2.95 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-005.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-006.html">PR-006</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.6</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="3.3">3.3 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-006.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-007.html">PR-007</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.7</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="3.65">3.65 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-007.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-008.html">PR-008</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.8</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="4.0">4.0 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-008.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-009.html">PR-009</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.0</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="4.35">4.35 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-009.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-010.html">PR-010</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.1</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="4.7">4.7 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-010.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-011.html">PR-011</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.2</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="5.05">5.05 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-011.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-012.html">PR-012</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.3</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="5.4">5.4 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-012.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-013.html">PR-013</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.4</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="5.75">5.75 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-013.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-014.html">PR-014</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.5</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="6.1">6.1 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-014.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-015.html">PR-015</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.6</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="6.45">6.45 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-015.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-016.html">PR-016</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.7</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="6.8">6.8 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-016.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-017.html">PR-017</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.8</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="7.15">7.15 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-017.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-018.html">PR-018</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.0</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="1.2">1.2 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-018.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-019.html">PR-019</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.1</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="1.55">1.55 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-019.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-020.html">PR-020</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.2</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="1.9">1.9 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-020.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-021.html">PR-021</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.3</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="2.25">2.25 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-021.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-022.html">PR-022</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.4</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="2.6">2.6 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-022.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-023.html">PR-023</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.5</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="2.95">2.95 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-023.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-024.html">PR-024</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.6</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="3.3">3.3 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-024.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-025.html">PR-025</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.7</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="3.65">3.65 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-025.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-026.html">PR-026</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.8</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="4.0">4.0 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-026.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-027.html">PR-027</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.0</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="4.35">4.35 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-027.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-028.html">PR-028</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.1</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="4.7">4.7 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-028.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-029.html">PR-029</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.2</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="5.05">5.05 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-029.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-030.html">PR-030</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.3</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="5.4">5.4 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-030.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-031.html">PR-031</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.4</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="5.75">5.75 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-031.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-032.html">PR-032</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.5</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="6.1">6.1 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-032.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-033.html">PR-033</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.6</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="6.45">6.45 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-033.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-034.html">PR-034</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.7</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="6.8">6.8 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-034.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-035.html">PR-035</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.8</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="7.15">7.15 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-035.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-036.html">PR-036</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.0</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="1.2">1.2 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-036.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-037.html">PR-037</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.1</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="1.55">1.55 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-037.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-038.html">PR-038</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.2</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="1.9">1.9 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-038.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-039.html">PR-039</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.3</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="2.25">2.25 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-039.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-040.html">PR-040</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.4</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="2.6">2.6 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-040.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-041.html">PR-041</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.5</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="2.95">2.95 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-041.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-042.html">PR-042</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.6</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="3.3">3.3 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-042.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-043.html">PR-043</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.7</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="3.65">3.65 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-043.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-044.html">PR-044</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.8</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="4.0">4.0 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-044.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-045.html">PR-045</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.0</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="4.35">4.35 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-045.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-046.html">PR-046</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.1</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="4.7">4.7 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-046.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-047.html">PR-047</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.2</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="5.05">5.05 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-047.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-048.html">PR-048</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.3</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="5.4">5.4 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-048.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-049.html">PR-049</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.4</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="5.75">5.75 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-049.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-050.html">PR-050</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.5</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="6.1">6.1 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-050.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-051.html">PR-051</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.6</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="6.45">6.45 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-051.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-052.html">PR-052</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.7</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="6.8">6.8 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-052.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-053.html">PR-053</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.8</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="7.15">7.15 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-053.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-054.html">PR-054</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.0</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="1.2">1.2 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-054.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-055.html">PR-055</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.1</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="1.55">1.55 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-055.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-056.html">PR-056</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.2</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="1.9">1.9 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-056.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-057.html">PR-057</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.3</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="2.25">2.25 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-057.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-058.html">PR-058</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.4</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="2.6">2.6 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-058.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-059.html">PR-059</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.5</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="2.95">2.95 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-059.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-060.html">PR-060</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.6</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="3.3">3.3 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-060.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-061.html">PR-061</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.7</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="3.65">3.65 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-061.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-062.html">PR-062</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.8</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="4.0">4.0 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-062.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-063.html">PR-063</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.0</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="4.35">4.35 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-063.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-064.html">PR-064</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.1</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="4.7">4.7 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-064.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-065.html">PR-065</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.2</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="5.05">5.05 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-065.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-066.html">PR-066</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.3</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="5.4">5.4 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-066.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-067.html">PR-067</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.4</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="5.75">5.75 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-067.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-068.html">PR-068</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.5</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="6.1">6.1 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-068.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-069.html">PR-069</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.6</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="6.45">6.45 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-069.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-070.html">PR-070</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.7</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="6.8">6.8 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-070.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-071.html">PR-071</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.8</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="7.15">7.15 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-071.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-072.html">PR-072</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.0</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="1.2">1.2 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-072.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-073.html">PR-073</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.1</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="1.55">1.55 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-073.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-074.html">PR-074</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.2</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="1.9">1.9 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-074.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-075.html">PR-075</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.3</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="2.25">2.25 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-075.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-076.html">PR-076</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.4</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="2.6">2.6 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-076.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-077.html">PR-077</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.5</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="2.95">2.95 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-077.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-078.html">PR-078</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.6</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="3.3">3.3 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-078.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-079.html">PR-079</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.7</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="3.65">3.65 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-079.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-080.html">PR-080</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.8</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="4.0">4.0 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-080.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-081.html">PR-081</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.0</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="4.35">4.35 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-081.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-082.html">PR-082</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.1</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="4.7">4.7 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-082.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-083.html">PR-083</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.2</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="5.05">5.05 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-083.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-084.html">PR-084</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.3</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="5.4">5.4 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-084.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-085.html">PR-085</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.4</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="5.75">5.75 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-085.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-086.html">PR-086</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.5</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="6.1">6.1 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-086.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-087.html">PR-087</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.6</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="6.45">6.45 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-087.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-088.html">PR-088</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.7</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="6.8">6.8 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-088.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-089.html">PR-089</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.8</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="7.15">7.15 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-089.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-090.html">PR-090</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.0</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="1.2">1.2 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-090.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-091.html">PR-091</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.1</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="1.55">1.55 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-091.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-092.html">PR-092</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.2</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="1.9">1.9 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-092.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-093.html">PR-093</a></th>
+              <td data-label="Protocol Name">OpenADR-3.0 Endpoint Spec v3.3</td>
+              <td data-label="Family">OpenADR-3.0</td>
+              <td data-label="Latency" data-value="2.25">2.25 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-093.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-094.html">PR-094</a></th>
+              <td data-label="Protocol Name">OCPP-2.1-V2G Endpoint Spec v3.4</td>
+              <td data-label="Family">OCPP-2.1-V2G</td>
+              <td data-label="Latency" data-value="2.6">2.6 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-094.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-095.html">PR-095</a></th>
+              <td data-label="Protocol Name">Matter-Energy-1.4 Endpoint Spec v3.5</td>
+              <td data-label="Family">Matter-Energy-1.4</td>
+              <td data-label="Latency" data-value="2.95">2.95 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-095.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-096.html">PR-096</a></th>
+              <td data-label="Protocol Name">gRPC-PQC-Stream Endpoint Spec v3.6</td>
+              <td data-label="Family">gRPC-PQC-Stream</td>
+              <td data-label="Latency" data-value="3.3">3.3 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-096.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-097.html">PR-097</a></th>
+              <td data-label="Protocol Name">ML-KEM-1024 Endpoint Spec v3.7</td>
+              <td data-label="Family">ML-KEM-1024</td>
+              <td data-label="Latency" data-value="3.65">3.65 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-097.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-098.html">PR-098</a></th>
+              <td data-label="Protocol Name">ML-DSA-87 Endpoint Spec v3.8</td>
+              <td data-label="Family">ML-DSA-87</td>
+              <td data-label="Latency" data-value="4.0">4.0 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-098.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-099.html">PR-099</a></th>
+              <td data-label="Protocol Name">IEC-61850-GOOSE Endpoint Spec v3.0</td>
+              <td data-label="Family">IEC-61850-GOOSE</td>
+              <td data-label="Latency" data-value="4.35">4.35 ms</td>
+              <td data-label="Cipher Suite">ML-DSA-87 + ChaCha20-Poly1305</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-099.html">Open Spec</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/protocols/pr-100.html">PR-100</a></th>
+              <td data-label="Protocol Name">IEEE-2030.5-CSIP Endpoint Spec v3.1</td>
+              <td data-label="Family">IEEE-2030.5-CSIP</td>
+              <td data-label="Latency" data-value="4.7">4.7 ms</td>
+              <td data-label="Cipher Suite">ML-KEM-1024 + AES-256-GCM</td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/protocols/pr-100.html">Open Spec</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>VeridianGrid OS v4.2</strong>
+        <p>Autonomous Clean-Energy Microgrids, Carbon-Aware Edge AI Orchestration &amp; Post-Quantum Telemetry.</p>
+      </div>
+      <div>
+        <strong>Energy &amp; Grid Modules</strong>
+        <ul class="footer-links">
+          <li><a href="grid-command.html">Autonomous Microgrid Command</a></li>
+          <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+          <li><a href="battery-storage.html">Solid-State BESS Optimizer</a></li>
+          <li><a href="hydrogen-ops.html">Green Hydrogen Electrolyzers</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Compute &amp; Security</strong>
+        <ul class="footer-links">
+          <li><a href="carbon-scheduler.html">Carbon-Aware AI Scheduler</a></li>
+          <li><a href="edge-ai-clusters.html">Edge AI Compute Directory</a></li>
+          <li><a href="quantum-security.html">ML-KEM / ML-DSA Telemetry</a></li>
+          <li><a href="api-playground.html">OpenADR &amp; IEC-61850 API</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Governance &amp; Ops</strong>
+        <ul class="footer-links">
+          <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD Audit</a></li>
+          <li><a href="hardware-catalog.html">Hardware &amp; DER Specs</a></li>
+          <li><a href="playbooks.html">Grid Resilience Playbooks</a></li>
+          <li><a href="settings.html">System Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="vg-search-dialog" class="vg-dialog" aria-labelledby="vg-search-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-search-title">Global Command &amp; Route Search</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-search-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="vg-search-input">Search microgrids, AI clusters, PQC protocols, hardware specs, or playbooks</label>
+        <input id="vg-search-input" type="search" placeholder="Type e.g. Nordic, ML-KEM, BESS, Cluster, Black-Start..." autofocus>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter search by domain">
+        <button class="filter-pill" type="button" data-search-cat="all" aria-pressed="true">All (454)</button>
+        <button class="filter-pill" type="button" data-search-cat="Hub" aria-pressed="false">Hubs</button>
+        <button class="filter-pill" type="button" data-search-cat="Microgrid" aria-pressed="false">Microgrids</button>
+        <button class="filter-pill" type="button" data-search-cat="Cluster" aria-pressed="false">AI Clusters</button>
+        <button class="filter-pill" type="button" data-search-cat="Protocol" aria-pressed="false">Protocols</button>
+        <button class="filter-pill" type="button" data-search-cat="Hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-pill" type="button" data-search-cat="Playbook" aria-pressed="false">Playbooks</button>
+      </div>
+      <p id="vg-search-count" class="kpi-label">454 routes indexed</p>
+      <ul id="vg-search-results" class="search-results-list"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" command="close" commandfor="vg-search-dialog">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="vg-detail-dialog" class="vg-dialog" aria-labelledby="vg-detail-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-detail-title">Telemetry Envelope Inspector</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-detail-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="vg-detail-meta" class="badge badge-info"></p>
+      <pre id="vg-detail-body"></pre>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" data-copy-target="vg-detail-body" data-copy-label="Telemetry JSON">Copy Payload</button>
+      <button class="btn btn-primary" type="button" command="close" commandfor="vg-detail-dialog">Acknowledge</button>
+    </div>
+  </dialog>
+
+  <script defer src="assets/js/data/search-index.js"></script>
+  <script defer src="assets/js/core/app-shell.js"></script>
+  <script defer src="assets/js/core/ui-primitives.js"></script>
+  <script defer src="assets/js/engines/simulators.js"></script>
+</body>
+</html>

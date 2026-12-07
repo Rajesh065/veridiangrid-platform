@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid Resilience &amp; Incident Playbooks — VeridianGrid OS</title>
+  <meta name="description" content="Step-by-step black-start, N-1 isolation, thermal runaway mitigation, and post-quantum key rotation procedures.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+  <script>window.VG_BASE = "";</script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/dialogs.css">
+  <link rel="stylesheet" href="assets/css/tabs.css">
+  <link rel="stylesheet" href="assets/css/simulators.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-mark" aria-hidden="true">VG</span>
+        <span>VeridianGrid OS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html">Overview</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-grid-sub" popovertarget="nav-grid-sub">
+              <span>Grid &amp; Energy</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-grid-sub" class="dropdown-list">
+              <li><a href="grid-command.html">Microgrid Command (120)</a></li>
+              <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+              <li><a href="battery-storage.html">Solid-State BESS</a></li>
+              <li><a href="hydrogen-ops.html">Green Hydrogen Ops</a></li>
+              <li><a href="ev-v2g-fleet.html">EV V2G Fleet</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ai-sub" popovertarget="nav-ai-sub">
+              <span>AI &amp; Security</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ai-sub" class="dropdown-list">
+              <li><a href="carbon-scheduler.html">Carbon AI Scheduler</a></li>
+              <li><a href="edge-ai-clusters.html">Edge AI Clusters (80)</a></li>
+              <li><a href="quantum-security.html">Post-Quantum Security</a></li>
+              <li><a href="api-playground.html">Protocols &amp; API (100)</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ops-sub" popovertarget="nav-ops-sub">
+              <span>Operations</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ops-sub" class="dropdown-list">
+              <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD</a></li>
+              <li><a href="hardware-catalog.html">Hardware Specs (80)</a></li>
+              <li><a href="playbooks.html" aria-current="page">Resilience Playbooks (60)</a></li>
+              <li><a href="settings.html">Platform Preferences</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm" type="button" data-open-search aria-label="Search all 454 routes and modules">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="btn btn-sm theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="icon-dark" aria-hidden="true">&#9790;</span>
+          <span class="label-dark">Dark</span>
+          <span class="icon-light" aria-hidden="true">&#9788;</span>
+          <span class="label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="container page-shell">
+    <section class="hero-banner">
+      <div class="hero-eyebrow">60 Interactive Persistent Runbooks</div>
+      <h1>Grid Resilience &amp; Incident Playbooks</h1>
+      <p>Step-by-step black-start, N-1 isolation, thermal runaway mitigation, and post-quantum key rotation procedures.</p>
+    </section>
+    <section class="card">
+      <div class="table-toolbar">
+        <div class="field">
+          <label for="filter-tbl-all-playbooks">Filter 60 Autonomous Grid Resilience &amp; Incident Playbooks</label>
+          <input id="filter-tbl-all-playbooks" type="search" data-table-filter="tbl-all-playbooks" placeholder="Filter by ID, region, protocol, or status...">
+        </div>
+        <button class="btn btn-sm" type="button" data-export-csv="tbl-all-playbooks">Export CSV</button>
+      </div>
+      <p class="sr-only" role="status" data-table-status></p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-all-playbooks">
+        <table id="tbl-all-playbooks" class="data-table responsive-stack">
+          <caption id="cap-all-playbooks">60 Autonomous Grid Resilience &amp; Incident Playbooks</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" commandfor="tbl-all-playbooks" command="--sort" aria-description="Sortable"><span>Runbook ID</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-playbooks" command="--sort" aria-description="Sortable"><span>Title</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-playbooks" command="--sort" aria-description="Sortable"><span>Category</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-all-playbooks" command="--sort" aria-description="Sortable"><span>Target SLA</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-all-playbooks" command="--sort" aria-description="Sortable"><span>Severity</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col">Open</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-001.html">PB-001</a></th>
+              <td data-label="Title">Runbook 001: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="30">30 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-001.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-002.html">PB-002</a></th>
+              <td data-label="Title">Runbook 002: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="45">45 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-002.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-003.html">PB-003</a></th>
+              <td data-label="Title">Runbook 003: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="60">60 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-003.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-004.html">PB-004</a></th>
+              <td data-label="Title">Runbook 004: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="75">75 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-004.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-005.html">PB-005</a></th>
+              <td data-label="Title">Runbook 005: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="90">90 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-005.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-006.html">PB-006</a></th>
+              <td data-label="Title">Runbook 006: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="105">105 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-006.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-007.html">PB-007</a></th>
+              <td data-label="Title">Runbook 007: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="120">120 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-007.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-008.html">PB-008</a></th>
+              <td data-label="Title">Runbook 008: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="15">15 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-008.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-009.html">PB-009</a></th>
+              <td data-label="Title">Runbook 009: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="30">30 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-009.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-010.html">PB-010</a></th>
+              <td data-label="Title">Runbook 010: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="45">45 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-010.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-011.html">PB-011</a></th>
+              <td data-label="Title">Runbook 011: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="60">60 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-011.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-012.html">PB-012</a></th>
+              <td data-label="Title">Runbook 012: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="75">75 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-012.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-013.html">PB-013</a></th>
+              <td data-label="Title">Runbook 013: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="90">90 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-013.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-014.html">PB-014</a></th>
+              <td data-label="Title">Runbook 014: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="105">105 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-014.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-015.html">PB-015</a></th>
+              <td data-label="Title">Runbook 015: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="120">120 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-015.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-016.html">PB-016</a></th>
+              <td data-label="Title">Runbook 016: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="15">15 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-016.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-017.html">PB-017</a></th>
+              <td data-label="Title">Runbook 017: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="30">30 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-017.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-018.html">PB-018</a></th>
+              <td data-label="Title">Runbook 018: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="45">45 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-018.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-019.html">PB-019</a></th>
+              <td data-label="Title">Runbook 019: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="60">60 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-019.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-020.html">PB-020</a></th>
+              <td data-label="Title">Runbook 020: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="75">75 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-020.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-021.html">PB-021</a></th>
+              <td data-label="Title">Runbook 021: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="90">90 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-021.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-022.html">PB-022</a></th>
+              <td data-label="Title">Runbook 022: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="105">105 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-022.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-023.html">PB-023</a></th>
+              <td data-label="Title">Runbook 023: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="120">120 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-023.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-024.html">PB-024</a></th>
+              <td data-label="Title">Runbook 024: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="15">15 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-024.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-025.html">PB-025</a></th>
+              <td data-label="Title">Runbook 025: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="30">30 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-025.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-026.html">PB-026</a></th>
+              <td data-label="Title">Runbook 026: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="45">45 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-026.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-027.html">PB-027</a></th>
+              <td data-label="Title">Runbook 027: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="60">60 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-027.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-028.html">PB-028</a></th>
+              <td data-label="Title">Runbook 028: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="75">75 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-028.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-029.html">PB-029</a></th>
+              <td data-label="Title">Runbook 029: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="90">90 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-029.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-030.html">PB-030</a></th>
+              <td data-label="Title">Runbook 030: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="105">105 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-030.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-031.html">PB-031</a></th>
+              <td data-label="Title">Runbook 031: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="120">120 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-031.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-032.html">PB-032</a></th>
+              <td data-label="Title">Runbook 032: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="15">15 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-032.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-033.html">PB-033</a></th>
+              <td data-label="Title">Runbook 033: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="30">30 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-033.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-034.html">PB-034</a></th>
+              <td data-label="Title">Runbook 034: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="45">45 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-034.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-035.html">PB-035</a></th>
+              <td data-label="Title">Runbook 035: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="60">60 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-035.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-036.html">PB-036</a></th>
+              <td data-label="Title">Runbook 036: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="75">75 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-036.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-037.html">PB-037</a></th>
+              <td data-label="Title">Runbook 037: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="90">90 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-037.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-038.html">PB-038</a></th>
+              <td data-label="Title">Runbook 038: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="105">105 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-038.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-039.html">PB-039</a></th>
+              <td data-label="Title">Runbook 039: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="120">120 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-039.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-040.html">PB-040</a></th>
+              <td data-label="Title">Runbook 040: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="15">15 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-040.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-041.html">PB-041</a></th>
+              <td data-label="Title">Runbook 041: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="30">30 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-041.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-042.html">PB-042</a></th>
+              <td data-label="Title">Runbook 042: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="45">45 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-042.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-043.html">PB-043</a></th>
+              <td data-label="Title">Runbook 043: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="60">60 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-043.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-044.html">PB-044</a></th>
+              <td data-label="Title">Runbook 044: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="75">75 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-044.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-045.html">PB-045</a></th>
+              <td data-label="Title">Runbook 045: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="90">90 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-045.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-046.html">PB-046</a></th>
+              <td data-label="Title">Runbook 046: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="105">105 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-046.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-047.html">PB-047</a></th>
+              <td data-label="Title">Runbook 047: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="120">120 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-047.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-048.html">PB-048</a></th>
+              <td data-label="Title">Runbook 048: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="15">15 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-048.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-049.html">PB-049</a></th>
+              <td data-label="Title">Runbook 049: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="30">30 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-049.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-050.html">PB-050</a></th>
+              <td data-label="Title">Runbook 050: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="45">45 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-050.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-051.html">PB-051</a></th>
+              <td data-label="Title">Runbook 051: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="60">60 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-051.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-052.html">PB-052</a></th>
+              <td data-label="Title">Runbook 052: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="75">75 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-052.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-053.html">PB-053</a></th>
+              <td data-label="Title">Runbook 053: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="90">90 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-053.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-054.html">PB-054</a></th>
+              <td data-label="Title">Runbook 054: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="105">105 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-054.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-055.html">PB-055</a></th>
+              <td data-label="Title">Runbook 055: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="120">120 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-055.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-056.html">PB-056</a></th>
+              <td data-label="Title">Runbook 056: Black-Start Recovery Procedure</td>
+              <td data-label="Category">Black-Start Recovery</td>
+              <td data-label="Target SLA" data-value="15">15 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-056.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-057.html">PB-057</a></th>
+              <td data-label="Title">Runbook 057: PQC Key Rotation Procedure</td>
+              <td data-label="Category">PQC Key Rotation</td>
+              <td data-label="Target SLA" data-value="30">30 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-057.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-058.html">PB-058</a></th>
+              <td data-label="Title">Runbook 058: Thermal Runaway Guard Procedure</td>
+              <td data-label="Category">Thermal Runaway Guard</td>
+              <td data-label="Target SLA" data-value="45">45 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-2</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-058.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-059.html">PB-059</a></th>
+              <td data-label="Title">Runbook 059: Carbon Window Migration Procedure</td>
+              <td data-label="Category">Carbon Window Migration</td>
+              <td data-label="Target SLA" data-value="60">60 s</td>
+              <td data-label="Severity"><span class="badge badge-warn">SEV-3</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-059.html">Open Runbook</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/playbooks/pb-060.html">PB-060</a></th>
+              <td data-label="Title">Runbook 060: N-1 Feeder Isolation Procedure</td>
+              <td data-label="Category">N-1 Feeder Isolation</td>
+              <td data-label="Target SLA" data-value="75">75 s</td>
+              <td data-label="Severity"><span class="badge badge-danger">SEV-1</span></td>
+              <td data-label="Open"><a class="btn btn-primary btn-sm" href="pages/playbooks/pb-060.html">Open Runbook</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>VeridianGrid OS v4.2</strong>
+        <p>Autonomous Clean-Energy Microgrids, Carbon-Aware Edge AI Orchestration &amp; Post-Quantum Telemetry.</p>
+      </div>
+      <div>
+        <strong>Energy &amp; Grid Modules</strong>
+        <ul class="footer-links">
+          <li><a href="grid-command.html">Autonomous Microgrid Command</a></li>
+          <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+          <li><a href="battery-storage.html">Solid-State BESS Optimizer</a></li>
+          <li><a href="hydrogen-ops.html">Green Hydrogen Electrolyzers</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Compute &amp; Security</strong>
+        <ul class="footer-links">
+          <li><a href="carbon-scheduler.html">Carbon-Aware AI Scheduler</a></li>
+          <li><a href="edge-ai-clusters.html">Edge AI Compute Directory</a></li>
+          <li><a href="quantum-security.html">ML-KEM / ML-DSA Telemetry</a></li>
+          <li><a href="api-playground.html">OpenADR &amp; IEC-61850 API</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Governance &amp; Ops</strong>
+        <ul class="footer-links">
+          <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD Audit</a></li>
+          <li><a href="hardware-catalog.html">Hardware &amp; DER Specs</a></li>
+          <li><a href="playbooks.html">Grid Resilience Playbooks</a></li>
+          <li><a href="settings.html">System Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="vg-search-dialog" class="vg-dialog" aria-labelledby="vg-search-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-search-title">Global Command &amp; Route Search</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-search-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="vg-search-input">Search microgrids, AI clusters, PQC protocols, hardware specs, or playbooks</label>
+        <input id="vg-search-input" type="search" placeholder="Type e.g. Nordic, ML-KEM, BESS, Cluster, Black-Start..." autofocus>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter search by domain">
+        <button class="filter-pill" type="button" data-search-cat="all" aria-pressed="true">All (454)</button>
+        <button class="filter-pill" type="button" data-search-cat="Hub" aria-pressed="false">Hubs</button>
+        <button class="filter-pill" type="button" data-search-cat="Microgrid" aria-pressed="false">Microgrids</button>
+        <button class="filter-pill" type="button" data-search-cat="Cluster" aria-pressed="false">AI Clusters</button>
+        <button class="filter-pill" type="button" data-search-cat="Protocol" aria-pressed="false">Protocols</button>
+        <button class="filter-pill" type="button" data-search-cat="Hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-pill" type="button" data-search-cat="Playbook" aria-pressed="false">Playbooks</button>
+      </div>
+      <p id="vg-search-count" class="kpi-label">454 routes indexed</p>
+      <ul id="vg-search-results" class="search-results-list"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" command="close" commandfor="vg-search-dialog">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="vg-detail-dialog" class="vg-dialog" aria-labelledby="vg-detail-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-detail-title">Telemetry Envelope Inspector</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-detail-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="vg-detail-meta" class="badge badge-info"></p>
+      <pre id="vg-detail-body"></pre>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" data-copy-target="vg-detail-body" data-copy-label="Telemetry JSON">Copy Payload</button>
+      <button class="btn btn-primary" type="button" command="close" commandfor="vg-detail-dialog">Acknowledge</button>
+    </div>
+  </dialog>
+
+  <script defer src="assets/js/data/search-index.js"></script>
+  <script defer src="assets/js/core/app-shell.js"></script>
+  <script defer src="assets/js/core/ui-primitives.js"></script>
+  <script defer src="assets/js/engines/simulators.js"></script>
+</body>
+</html>

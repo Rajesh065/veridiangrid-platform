@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeridianGrid OS — Autonomous Clean-Energy &amp; Carbon-Aware AI Infrastructure — VeridianGrid OS</title>
+  <meta name="description" content="Unified operational command center for 120 autonomous microgrids, 80 carbon-aware AI clusters, 100 post-quantum telemetry protocols, 80 DER hardware specs, and 60 grid resilience playbooks.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}</script>
+  <script>window.VG_BASE = "";</script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/navbar.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/tables.css">
+  <link rel="stylesheet" href="assets/css/dialogs.css">
+  <link rel="stylesheet" href="assets/css/tabs.css">
+  <link rel="stylesheet" href="assets/css/simulators.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <span class="site-logo-mark" aria-hidden="true">VG</span>
+        <span>VeridianGrid OS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span aria-hidden="true">&#9776;</span>
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Overview</a></li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-grid-sub" popovertarget="nav-grid-sub">
+              <span>Grid &amp; Energy</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-grid-sub" class="dropdown-list">
+              <li><a href="grid-command.html">Microgrid Command (120)</a></li>
+              <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+              <li><a href="battery-storage.html">Solid-State BESS</a></li>
+              <li><a href="hydrogen-ops.html">Green Hydrogen Ops</a></li>
+              <li><a href="ev-v2g-fleet.html">EV V2G Fleet</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ai-sub" popovertarget="nav-ai-sub">
+              <span>AI &amp; Security</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ai-sub" class="dropdown-list">
+              <li><a href="carbon-scheduler.html">Carbon AI Scheduler</a></li>
+              <li><a href="edge-ai-clusters.html">Edge AI Clusters (80)</a></li>
+              <li><a href="quantum-security.html">Post-Quantum Security</a></li>
+              <li><a href="api-playground.html">Protocols &amp; API (100)</a></li>
+            </ul>
+          </li>
+          <li class="nav-dropdown">
+            <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="nav-ops-sub" popovertarget="nav-ops-sub">
+              <span>Operations</span>
+              <span aria-hidden="true">&#9662;</span>
+            </button>
+            <ul id="nav-ops-sub" class="dropdown-list">
+              <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD</a></li>
+              <li><a href="hardware-catalog.html">Hardware Specs (80)</a></li>
+              <li><a href="playbooks.html">Resilience Playbooks (60)</a></li>
+              <li><a href="settings.html">Platform Preferences</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-sm" type="button" data-open-search aria-label="Search all 454 routes and modules">
+          <span>Search</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+        <button class="btn btn-sm theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="icon-dark" aria-hidden="true">&#9790;</span>
+          <span class="label-dark">Dark</span>
+          <span class="icon-light" aria-hidden="true">&#9788;</span>
+          <span class="label-light">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="container page-shell">
+    <section class="hero-banner">
+      <div class="hero-eyebrow">2026 ClimateTech + Edge AI + Post-Quantum Control Plane</div>
+      <h1>VeridianGrid OS — Autonomous Clean-Energy &amp; Carbon-Aware AI Infrastructure</h1>
+      <p>Unified operational command center for 120 autonomous microgrids, 80 carbon-aware AI clusters, 100 post-quantum telemetry protocols, 80 DER hardware specs, and 60 grid resilience playbooks.</p>
+    </section>
+    <section class="grid-kpi" aria-label="Global Platform Telemetry">
+      <article class="kpi-card">
+        <span class="kpi-label">Managed Clean Capacity</span>
+        <span class="kpi-value">14.82 GW</span>
+        <span class="kpi-delta">+12.4% YoY Grid-Forming</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Avg Carbon Intensity</span>
+        <span class="kpi-value">28.4 gCO2/kWh</span>
+        <span class="kpi-delta">84% Hourly CFE Matched</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Active Routes &amp; Digital Twins</span>
+        <span class="kpi-value">454 Modules</span>
+        <span class="kpi-delta">120 Grids &bull; 80 Clusters &bull; 100 APIs</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">PQC Envelope Integrity</span>
+        <span class="kpi-value">100.0%</span>
+        <span class="kpi-delta">ML-KEM-1024 + ML-DSA-87</span>
+      </article>
+    </section>
+
+    <section class="card" id="sim-microgrid">
+      <div class="card-header">
+        <div>
+          <h2>Interactive Autonomous Microgrid Dispatch Simulator</h2>
+          <p>Adjust solar, wind, cluster load, and battery SoC to compute live droop frequency, carbon intensity, and 24-hour balance.</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm" type="button" id="sim-toggle-island" aria-pressed="false">Trigger Autonomous Islanding</button>
+          <button class="btn btn-sm" type="button" id="sim-stress-step">Inject +18 MW Peak Step Load</button>
+          <button class="btn btn-sm" type="button" id="sim-reset-grid">Reset</button>
+        </div>
+      </div>
+      <div class="sim-layout">
+        <div class="sim-controls">
+          <div class="field">
+            <label for="sim-solar-mw">Solar PV Output: <strong id="val-solar-mw">42 MW</strong></label>
+            <input id="sim-solar-mw" type="range" min="0" max="120" value="42">
+          </div>
+          <div class="field">
+            <label for="sim-wind-mw">Wind Generation: <strong id="val-wind-mw">31 MW</strong></label>
+            <input id="sim-wind-mw" type="range" min="0" max="100" value="31">
+          </div>
+          <div class="field">
+            <label for="sim-load-mw">AI &amp; Campus Load: <strong id="val-load-mw">68 MW</strong></label>
+            <input id="sim-load-mw" type="range" min="15" max="160" value="68">
+          </div>
+          <div class="field">
+            <label for="sim-bess-soc">Solid-State BESS SoC: <strong id="val-bess-soc">74%</strong></label>
+            <input id="sim-bess-soc" type="range" min="5" max="100" value="74">
+          </div>
+        </div>
+        <div class="sim-output">
+          <div class="metric-strip">
+            <div class="metric-tile"><strong id="out-grid-freq">50.000 Hz</strong><span>Bus Frequency</span></div>
+            <div class="metric-tile"><strong id="out-net-balance">+5.0 MW</strong><span>Net Generation</span></div>
+            <div class="metric-tile"><strong id="out-carbon-intensity">14 gCO2/kWh</strong><span>Carbon Intensity</span></div>
+            <div class="metric-tile"><strong id="out-grid-mode">GRID-TIED</strong><span>Operating State</span></div>
+          </div>
+          <div class="chart-frame" id="sim-grid-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Platform Capabilities &amp; Domain Hubs</h2>
+        <div class="filter-pills" data-card-filter-group="hub-module-grid" role="group" aria-label="Filter platform modules">
+          <button class="filter-pill" type="button" data-filter-value="all" aria-pressed="true">All</button>
+          <button class="filter-pill" type="button" data-filter-value="Energy" aria-pressed="false">Energy</button>
+          <button class="filter-pill" type="button" data-filter-value="AI Compute" aria-pressed="false">AI Compute</button>
+          <button class="filter-pill" type="button" data-filter-value="Security" aria-pressed="false">Security</button>
+          <button class="filter-pill" type="button" data-filter-value="Governance" aria-pressed="false">Governance</button>
+        </div>
+      </div>
+      <div id="hub-module-grid" class="grid-3">
+        <article class="card" data-category="Energy">
+          <div class="card-header">
+            <span class="badge badge-info">Energy</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Autonomous Microgrid Command</h3>
+          <p>Control 120 regional grid-forming microgrids with live frequency droop and islanding.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="grid-command.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="AI Compute">
+          <div class="card-header">
+            <span class="badge badge-info">AI Compute</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Carbon-Aware AI Scheduler</h3>
+          <p>Shift GPU/TPU training windows toward low-gCO2/kWh renewable intervals.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="carbon-scheduler.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="AI Compute">
+          <div class="card-header">
+            <span class="badge badge-info">AI Compute</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Edge AI Liquid-Cooled Clusters</h3>
+          <p>Inspect PUE, CUE, and WUE telemetry across 80 distributed inference clusters.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="edge-ai-clusters.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Security">
+          <div class="card-header">
+            <span class="badge badge-info">Security</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Post-Quantum Telemetry Security</h3>
+          <p>Sign and verify substation telemetry frames using ML-DSA-87 and ML-KEM-1024.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="quantum-security.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Energy">
+          <div class="card-header">
+            <span class="badge badge-info">Energy</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Substation Digital Twin</h3>
+          <p>Simulate N-1 busbar faults and 4.2ms solid-state breaker transfer.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="digital-twin.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Energy">
+          <div class="card-header">
+            <span class="badge badge-info">Energy</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Solid-State BESS Optimizer</h3>
+          <p>Model state-of-charge arbitrage revenue and 10-year battery health.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="battery-storage.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Energy">
+          <div class="card-header">
+            <span class="badge badge-info">Energy</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Green Hydrogen Electrolyzers</h3>
+          <p>Convert curtailed wind/solar megawatts into green H2 output metrics.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="hydrogen-ops.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Energy">
+          <div class="card-header">
+            <span class="badge badge-info">Energy</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Bidirectional EV V2G Fleet</h3>
+          <p>Coordinate OCPP 2.1 fleets for grid peak-shaving and spinning reserves.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="ev-v2g-fleet.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Governance">
+          <div class="card-header">
+            <span class="badge badge-info">Governance</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>24/7 Hourly CFE &amp; CSRD Audit</h3>
+          <p>Calculate hourly carbon-free energy matching and Scope 2 disclosures.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="climate-compliance.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Governance">
+          <div class="card-header">
+            <span class="badge badge-info">Governance</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Hardware &amp; DER Catalog</h3>
+          <p>Browse 80 certified inverters, BESS racks, PEM stacks, and Edge NPUs.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="hardware-catalog.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Governance">
+          <div class="card-header">
+            <span class="badge badge-info">Governance</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>Grid Resilience Playbooks</h3>
+          <p>Execute 60 persistent step-by-step black-start and cyber response runbooks.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="playbooks.html">Open Module</a>
+          </div>
+        </article>
+        <article class="card" data-category="Security">
+          <div class="card-header">
+            <span class="badge badge-info">Security</span>
+            <span class="badge badge-ok">Operational</span>
+          </div>
+          <h3>API &amp; Protocol Explorer</h3>
+          <p>Test 100 OpenADR 3.0, IEC-61850, IEEE-2030.5, and PQC endpoints interactively.</p>
+          <div class="btn-group">
+            <a class="btn btn-primary btn-sm" href="api-playground.html">Open Module</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="table-toolbar">
+        <div class="field">
+          <label for="filter-tbl-hub-microgrids">Filter Regional Microgrid Fleet Snapshot (Top 20 Nodes — open Microgrid Command for all 120)</label>
+          <input id="filter-tbl-hub-microgrids" type="search" data-table-filter="tbl-hub-microgrids" placeholder="Filter by ID, region, protocol, or status...">
+        </div>
+        <button class="btn btn-sm" type="button" data-export-csv="tbl-hub-microgrids">Export CSV</button>
+      </div>
+      <p class="sr-only" role="status" data-table-status></p>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-hub-microgrids">
+        <table id="tbl-hub-microgrids" class="data-table responsive-stack">
+          <caption id="cap-hub-microgrids">Regional Microgrid Fleet Snapshot (Top 20 Nodes — open Microgrid Command for all 120)</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="text"><button type="button" commandfor="tbl-hub-microgrids" command="--sort" aria-description="Sortable"><span>Node ID</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-hub-microgrids" command="--sort" aria-description="Sortable"><span>Location &amp; Name</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-hub-microgrids" command="--sort" aria-description="Sortable"><span>Capacity</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-hub-microgrids" command="--sort" aria-description="Sortable"><span>BESS</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="number"><button type="button" commandfor="tbl-hub-microgrids" command="--sort" aria-description="Sortable"><span>Carbon</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col" data-type="text"><button type="button" commandfor="tbl-hub-microgrids" command="--sort" aria-description="Sortable"><span>Status</span><span class="sort-indicator" aria-hidden="true"></span></button></th><th scope="col">Inspect</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-001.html">MG-001</a></th>
+              <td data-label="Location & Name">NO-OSL-001 Nordic Hydro Corridor Node</td>
+              <td data-label="Capacity" data-value="32">32 MW</td>
+              <td data-label="BESS" data-value="67">67 MWh</td>
+              <td data-label="Carbon" data-value="31">31 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-001.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-002.html">MG-002</a></th>
+              <td data-label="Location & Name">DE-FRA-002 Rhine-Main Solar Ring Node</td>
+              <td data-label="Capacity" data-value="39">39 MW</td>
+              <td data-label="BESS" data-value="84">84 MWh</td>
+              <td data-label="Carbon" data-value="50">50 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-002.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-003.html">MG-003</a></th>
+              <td data-label="Location & Name">US-AUS-003 ERCOT West Wind Basin Node</td>
+              <td data-label="Capacity" data-value="46">46 MW</td>
+              <td data-label="BESS" data-value="101">101 MWh</td>
+              <td data-label="Carbon" data-value="69">69 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-003.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-004.html">MG-004</a></th>
+              <td data-label="Location & Name">US-SJC-004 Silicon Valley AI Microgrid Node</td>
+              <td data-label="Capacity" data-value="53">53 MW</td>
+              <td data-label="BESS" data-value="118">118 MWh</td>
+              <td data-label="Carbon" data-value="88">88 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-004.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-005.html">MG-005</a></th>
+              <td data-label="Location & Name">JP-TYO-005 Tokyo Bay Coastal Twin Node</td>
+              <td data-label="Capacity" data-value="60">60 MW</td>
+              <td data-label="BESS" data-value="135">135 MWh</td>
+              <td data-label="Carbon" data-value="107">107 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-005.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-006.html">MG-006</a></th>
+              <td data-label="Location & Name">AU-ADL-006 South Australia Virtual Plant Node</td>
+              <td data-label="Capacity" data-value="67">67 MW</td>
+              <td data-label="BESS" data-value="152">152 MWh</td>
+              <td data-label="Carbon" data-value="126">126 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-006.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-007.html">MG-007</a></th>
+              <td data-label="Location & Name">CA-YUL-007 Quebec Clean Compute Hub Node</td>
+              <td data-label="Capacity" data-value="74">74 MW</td>
+              <td data-label="BESS" data-value="169">169 MWh</td>
+              <td data-label="Carbon" data-value="145">145 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-007.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-008.html">MG-008</a></th>
+              <td data-label="Location & Name">SG-JUR-008 Jurong Island Hydrogen Port Node</td>
+              <td data-label="Capacity" data-value="81">81 MW</td>
+              <td data-label="BESS" data-value="186">186 MWh</td>
+              <td data-label="Carbon" data-value="164">164 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-008.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-009.html">MG-009</a></th>
+              <td data-label="Location & Name">AE-MAS-009 Masdar Desert Solar Oasis Node</td>
+              <td data-label="Capacity" data-value="88">88 MW</td>
+              <td data-label="BESS" data-value="203">203 MWh</td>
+              <td data-label="Carbon" data-value="183">183 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-009.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-010.html">MG-010</a></th>
+              <td data-label="Location & Name">BR-SP-010 Sao Paulo Bio-Grid Node Node</td>
+              <td data-label="Capacity" data-value="95">95 MW</td>
+              <td data-label="BESS" data-value="220">220 MWh</td>
+              <td data-label="Carbon" data-value="202">202 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-010.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-011.html">MG-011</a></th>
+              <td data-label="Location & Name">UK-EDI-011 North Sea Interconnector Node</td>
+              <td data-label="Capacity" data-value="102">102 MW</td>
+              <td data-label="BESS" data-value="237">237 MWh</td>
+              <td data-label="Carbon" data-value="221">221 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-011.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-012.html">MG-012</a></th>
+              <td data-label="Location & Name">IN-GNT-012 Gujarat Green Ammonia Hub Node</td>
+              <td data-label="Capacity" data-value="109">109 MW</td>
+              <td data-label="BESS" data-value="254">254 MWh</td>
+              <td data-label="Carbon" data-value="30">30 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-012.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-013.html">MG-013</a></th>
+              <td data-label="Location & Name">NO-OSL-013 Nordic Hydro Corridor Node</td>
+              <td data-label="Capacity" data-value="116">116 MW</td>
+              <td data-label="BESS" data-value="271">271 MWh</td>
+              <td data-label="Carbon" data-value="49">49 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-013.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-014.html">MG-014</a></th>
+              <td data-label="Location & Name">DE-FRA-014 Rhine-Main Solar Ring Node</td>
+              <td data-label="Capacity" data-value="123">123 MW</td>
+              <td data-label="BESS" data-value="288">288 MWh</td>
+              <td data-label="Carbon" data-value="68">68 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-014.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-015.html">MG-015</a></th>
+              <td data-label="Location & Name">US-AUS-015 ERCOT West Wind Basin Node</td>
+              <td data-label="Capacity" data-value="130">130 MW</td>
+              <td data-label="BESS" data-value="260">260 MWh</td>
+              <td data-label="Carbon" data-value="87">87 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-015.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-016.html">MG-016</a></th>
+              <td data-label="Location & Name">US-SJC-016 Silicon Valley AI Microgrid Node</td>
+              <td data-label="Capacity" data-value="137">137 MW</td>
+              <td data-label="BESS" data-value="277">277 MWh</td>
+              <td data-label="Carbon" data-value="106">106 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-016.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-017.html">MG-017</a></th>
+              <td data-label="Location & Name">JP-TYO-017 Tokyo Bay Coastal Twin Node</td>
+              <td data-label="Capacity" data-value="144">144 MW</td>
+              <td data-label="BESS" data-value="294">294 MWh</td>
+              <td data-label="Carbon" data-value="125">125 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-017.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-018.html">MG-018</a></th>
+              <td data-label="Location & Name">AU-ADL-018 South Australia Virtual Plant Node</td>
+              <td data-label="Capacity" data-value="151">151 MW</td>
+              <td data-label="BESS" data-value="311">311 MWh</td>
+              <td data-label="Carbon" data-value="144">144 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Peak-Shaving</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-018.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-019.html">MG-019</a></th>
+              <td data-label="Location & Name">CA-YUL-019 Quebec Clean Compute Hub Node</td>
+              <td data-label="Capacity" data-value="158">158 MW</td>
+              <td data-label="BESS" data-value="328">328 MWh</td>
+              <td data-label="Carbon" data-value="163">163 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Optimal</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-019.html">Open Twin</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="pages/microgrids/mg-020.html">MG-020</a></th>
+              <td data-label="Location & Name">SG-JUR-020 Jurong Island Hydrogen Port Node</td>
+              <td data-label="Capacity" data-value="25">25 MW</td>
+              <td data-label="BESS" data-value="65">65 MWh</td>
+              <td data-label="Carbon" data-value="182">182 g/kWh</td>
+              <td data-label="Status"><span class="badge badge-ok">Grid-Forming</span></td>
+              <td data-label="Inspect"><a class="btn btn-sm" href="pages/microgrids/mg-020.html">Open Twin</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>VeridianGrid OS v4.2</strong>
+        <p>Autonomous Clean-Energy Microgrids, Carbon-Aware Edge AI Orchestration &amp; Post-Quantum Telemetry.</p>
+      </div>
+      <div>
+        <strong>Energy &amp; Grid Modules</strong>
+        <ul class="footer-links">
+          <li><a href="grid-command.html">Autonomous Microgrid Command</a></li>
+          <li><a href="digital-twin.html">Substation Digital Twin</a></li>
+          <li><a href="battery-storage.html">Solid-State BESS Optimizer</a></li>
+          <li><a href="hydrogen-ops.html">Green Hydrogen Electrolyzers</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Compute &amp; Security</strong>
+        <ul class="footer-links">
+          <li><a href="carbon-scheduler.html">Carbon-Aware AI Scheduler</a></li>
+          <li><a href="edge-ai-clusters.html">Edge AI Compute Directory</a></li>
+          <li><a href="quantum-security.html">ML-KEM / ML-DSA Telemetry</a></li>
+          <li><a href="api-playground.html">OpenADR &amp; IEC-61850 API</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Governance &amp; Ops</strong>
+        <ul class="footer-links">
+          <li><a href="climate-compliance.html">24/7 CFE &amp; CSRD Audit</a></li>
+          <li><a href="hardware-catalog.html">Hardware &amp; DER Specs</a></li>
+          <li><a href="playbooks.html">Grid Resilience Playbooks</a></li>
+          <li><a href="settings.html">System Preferences</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="vg-search-dialog" class="vg-dialog" aria-labelledby="vg-search-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-search-title">Global Command &amp; Route Search</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-search-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <div class="field">
+        <label for="vg-search-input">Search microgrids, AI clusters, PQC protocols, hardware specs, or playbooks</label>
+        <input id="vg-search-input" type="search" placeholder="Type e.g. Nordic, ML-KEM, BESS, Cluster, Black-Start..." autofocus>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter search by domain">
+        <button class="filter-pill" type="button" data-search-cat="all" aria-pressed="true">All (454)</button>
+        <button class="filter-pill" type="button" data-search-cat="Hub" aria-pressed="false">Hubs</button>
+        <button class="filter-pill" type="button" data-search-cat="Microgrid" aria-pressed="false">Microgrids</button>
+        <button class="filter-pill" type="button" data-search-cat="Cluster" aria-pressed="false">AI Clusters</button>
+        <button class="filter-pill" type="button" data-search-cat="Protocol" aria-pressed="false">Protocols</button>
+        <button class="filter-pill" type="button" data-search-cat="Hardware" aria-pressed="false">Hardware</button>
+        <button class="filter-pill" type="button" data-search-cat="Playbook" aria-pressed="false">Playbooks</button>
+      </div>
+      <p id="vg-search-count" class="kpi-label">454 routes indexed</p>
+      <ul id="vg-search-results" class="search-results-list"></ul>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" command="close" commandfor="vg-search-dialog">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="vg-detail-dialog" class="vg-dialog" aria-labelledby="vg-detail-title" closedby="any">
+    <div class="dialog-header">
+      <h1 id="vg-detail-title">Telemetry Envelope Inspector</h1>
+      <button class="btn btn-sm" type="button" command="close" commandfor="vg-detail-dialog">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p id="vg-detail-meta" class="badge badge-info"></p>
+      <pre id="vg-detail-body"></pre>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn" type="button" data-copy-target="vg-detail-body" data-copy-label="Telemetry JSON">Copy Payload</button>
+      <button class="btn btn-primary" type="button" command="close" commandfor="vg-detail-dialog">Acknowledge</button>
+    </div>
+  </dialog>
+
+  <script defer src="assets/js/data/search-index.js"></script>
+  <script defer src="assets/js/core/app-shell.js"></script>
+  <script defer src="assets/js/core/ui-primitives.js"></script>
+  <script defer src="assets/js/engines/simulators.js"></script>
+</body>
+</html>
